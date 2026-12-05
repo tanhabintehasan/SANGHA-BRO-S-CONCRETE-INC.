@@ -1,0 +1,69 @@
+import "./globals.css";
+import Header from "@/components/Header.jsx";
+import Footer from "@/components/Footer.jsx";
+import WhatsAppFloat from "@/components/WhatsAppFloat.jsx";
+import MobileStickyBar from "@/components/MobileStickyBar.jsx";
+import CookieBanner from "@/components/CookieBanner.jsx";
+import JsonLd from "@/components/JsonLd.jsx";
+import { getSettings, listServices, listLocations, phoneHref, waLink } from "@/lib/content.js";
+import { orgSchema } from "@/lib/schema.js";
+
+export const revalidate = 60;
+
+export const metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"),
+  title: {
+    default: "SANGHA BRO'S CONCRETE INC. | Brampton Concrete Contractor",
+    template: "%s | SANGHA BRO'S CONCRETE INC.",
+  },
+};
+
+function AnalyticsLoader() {
+  const gaId = process.env.NEXT_PUBLIC_GA4_ID || "";
+  if (!gaId) return null;
+  return (
+    <script
+      dangerouslySetInnerHTML={{
+        __html: `
+          window.loadAnalytics = function() {
+            if (window.__gaLoaded) return; window.__gaLoaded = true;
+            var s = document.createElement('script');
+            s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=${gaId}';
+            document.head.appendChild(s);
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function(){ dataLayer.push(arguments); };
+            gtag('js', new Date()); gtag('config', '${gaId}');
+          };
+          if (localStorage.getItem('sbc_consent') === 'accept') window.loadAnalytics();
+          document.addEventListener('click', function(e) {
+            var t = e.target.closest('[data-event]');
+            if (t && window.gtag) gtag('event', t.getAttribute('data-event'));
+          });
+        `,
+      }}
+    />
+  );
+}
+
+export default function RootLayout({ children }) {
+  const settings = getSettings();
+  const services = listServices();
+  const locations = listLocations();
+  const s = { ...settings, phoneHref: phoneHref(settings.phone) };
+  const wa = waLink();
+
+  return (
+    <html lang="en-CA">
+      <body>
+        <JsonLd data={orgSchema()} />
+        <AnalyticsLoader />
+        <Header settings={s} services={services} locations={locations} />
+        <main>{children}</main>
+        <Footer settings={s} services={services} locations={locations} waHref={wa} />
+        <WhatsAppFloat href={wa} />
+        <MobileStickyBar phoneHref={s.phoneHref} waHref={wa} />
+        <CookieBanner />
+      </body>
+    </html>
+  );
+}

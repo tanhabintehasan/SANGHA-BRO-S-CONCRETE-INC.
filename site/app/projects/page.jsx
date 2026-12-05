@@ -1,0 +1,60 @@
+import { getPage, listServices, listLocations } from "@/lib/content.js";
+import { breadcrumbSchema } from "@/lib/schema.js";
+import JsonLd from "@/components/JsonLd.jsx";
+import Breadcrumbs from "@/components/Breadcrumbs.jsx";
+
+export const revalidate = 60;
+
+function projectImage(caption) {
+  const c = caption.toLowerCase();
+  if (c.includes("egress") || c.includes("window")) return "/images/service-egress-windows.jpg";
+  if (c.includes("slab") || c.includes("pad") || c.includes("garage")) return "/images/service-concrete-slabs.jpg";
+  if (c.includes("door")) return "/images/service-side-door-installation.jpg";
+  if (c.includes("package") || c.includes("legal")) return "/images/legal-basement-package.jpg";
+  return "/images/service-basement-side-entrance.jpg";
+}
+
+export function generateMetadata() {
+  const p = getPage("projects");
+  return { title: p.title, description: p.meta, alternates: { canonical: "/projects" } };
+}
+
+export default function ProjectsPage() {
+  const p = getPage("projects");
+  const services = listServices();
+  const locations = listLocations();
+
+  const items = [];
+  for (const l of locations) {
+    for (const proj of l.data.projects || []) {
+      items.push({ caption: proj.caption, location: l.name });
+    }
+  }
+
+  return (
+    <>
+      <JsonLd data={breadcrumbSchema([{ name: "Home", href: "/" }, { name: "Projects", href: "/projects" }])} />
+      <div className="wrap section">
+        <Breadcrumbs items={[{ name: "Projects" }]} />
+        <h1>{p.h1}</h1>
+        <p className="lead">{p.intro}</p>
+
+        <h2>Browse by service</h2>
+        <div className="trustbar">
+          {services.map((s) => (
+            <a key={s.slug} href={`/services/${s.slug}`}><span>{s.name}</span></a>
+          ))}
+        </div>
+
+        <div className="gallery" style={{ marginTop: 26 }}>
+          {items.map((it, i) => (
+            <figure className="g-item" key={i}>
+              <img src={projectImage(it.caption)} alt={`${it.caption} — SANGHA BRO'S CONCRETE INC. project, ${it.location}`} width="800" height="600" loading="lazy" />
+              <figcaption>{it.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}

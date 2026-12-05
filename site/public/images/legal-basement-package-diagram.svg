@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Diagram of the legal basement package: side entrance, egress window, concrete slab and permits combined">
+  <rect width="800" height="600" fill="#f7f5ef"/>
+  <rect x="60" y="140" width="160" height="160" rx="12" fill="#ffffff" stroke="#1a1a1c" stroke-width="4"/>
+  <polygon points="90,280 90,220 170,220 170,280" fill="#d4a92c" stroke="#1a1a1c" stroke-width="3"/>
+  <rect x="120" y="245" width="30" height="35" fill="#8a6f1d"/>
+  <text x="140" y="330" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1a1a1c" text-anchor="middle">Side Entrance</text>
+  <rect x="240" y="140" width="160" height="160" rx="12" fill="#ffffff" stroke="#1a1a1c" stroke-width="4"/>
+  <rect x="275" y="175" width="90" height="70" fill="#bfd9ea" stroke="#1a1a1c" stroke-width="3"/>
+  <line x1="320" y1="175" x2="320" y2="245" stroke="#1a1a1c" stroke-width="3"/>
+  <rect x="275" y="245" width="90" height="30" fill="#c9c0a8" stroke="#1a1a1c" stroke-width="2"/>
+  <text x="320" y="330" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1a1a1c" text-anchor="middle">Egress Window</text>
+  <rect x="420" y="140" width="160" height="160" rx="12" fill="#ffffff" stroke="#1a1a1c" stroke-width="4"/>
+  <rect x="450" y="200" width="100" height="24" fill="#d4a92c" stroke="#1a1a1c" stroke-width="3"/>
+  <rect x="450" y="224" width="100" height="10" fill="#3a3a3e"/>
+  <rect x="450" y="234" width="100" height="30" fill="#c9c0a8" stroke="#1a1a1c" stroke-width="2"/>
+  <text x="500" y="330" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1a1a1c" text-anchor="middle">Concrete Slab</text>
+  <rect x="600" y="140" width="160" height="160" rx="12" fill="#ffffff" stroke="#1a1a1c" stroke-width="4"/>
+  <rect x="628" y="170" width="70" height="90" fill="#ffffff" stroke="#1a1a1c" stroke-width="3"/>
+  <line x1="640" y1="195" x2="688" y2="195" stroke="#9c998f" stroke-width="3"/>
+  <line x1="640" y1="215" x2="688" y2="215" stroke="#9c998f" stroke-width="3"/>
+  <circle cx="685" cy="245" r="16" fill="none" stroke="#8a6f1d" stroke-width="4"/>
+  <text x="680" y="330" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1a1a1c" text-anchor="middle">Permits</text>
+  <text x="410" y="395" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#8a6f1d" text-anchor="middle">ONE CREW · ONE PERMIT · ONE PRICE</text>
+  <rect x="230" y="430" width="360" height="70" rx="35" fill="#d4a92c" stroke="#1a1a1c" stroke-width="4"/>
+  <text x="410" y="474" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#1a1a1c" text-anchor="middle">LEGAL SECOND UNIT</text>
+  <text x="400" y="70" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#1a1a1c" text-anchor="middle">The Legal Basement Package</text>
+  <text x="400" y="100" font-family="Arial, sans-serif" font-size="18" fill="#5c5a52" text-anchor="middle">Everything a legal Brampton second unit needs, bundled</text>
+</svg>
