@@ -14,11 +14,11 @@ export const metadata = {
 };
 
 const SERVICE_IMAGES = {
-  "basement-side-entrance": "/images/service-basement-side-entrance.webp",
-  "side-door-installation": "/images/service-side-door-installation.webp",
-  "egress-windows": "/images/service-egress-windows.webp",
-  "concrete-slabs": "/images/service-concrete-slabs.webp",
-  "city-permits": "/images/service-city-permits.webp",
+  "basement-side-entrance": "/images/service-basement-side-entrance-card.webp",
+  "side-door-installation": "/images/service-side-door-installation-card.webp",
+  "egress-windows": "/images/service-egress-windows-card.webp",
+  "concrete-slabs": "/images/service-concrete-slabs-card.webp",
+  "city-permits": "/images/service-city-permits-card.webp",
 };
 
 const SERVICE_ALTS = {
@@ -65,7 +65,7 @@ export default async function ServicesIndex() {
           <div className="card" style={{ borderColor: "var(--gold)" }}>
             <div className="card-img">
               <img
-                src="/images/legal-basement-package.webp"
+                src="/images/legal-basement-package-card.webp"
                 alt="Renovated basement interior — the end result of the legal basement package in Brampton"
                 width="1024" height="747" loading="lazy"
               />

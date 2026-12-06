@@ -51,7 +51,7 @@ export default async function ServiceLocationPage({ params }) {
   const d = s.data;
   const settings = await getSettings();
   const wa = await waLink(`Hi SANGHA BRO'S CONCRETE INC., I'm in ${l.name} and I need ${s.name.toLowerCase()} work. I can send 3 photos.`);
-  const img = SERVICE_IMAGES[s.slug] || "/images/projects-concrete-work.webp";
+  const img = SERVICE_IMAGES[s.slug] || "/images/projects-concrete-work-card.webp";
   const angle = SERVICE_LOCATION_ANGLES[l.slug]?.[s.slug] || d.short;
   const cityFaqs = CITY_SERVICE_FAQS[l.slug] || [];
   const faqs = [...cityFaqs, ...(d.faqs || []).slice(0, 4)];

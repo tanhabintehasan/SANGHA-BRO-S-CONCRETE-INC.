@@ -46,6 +46,7 @@ export default async function ServicePage({ params }) {
   const d = s.data;
   const settings = await getSettings();
   const wa = await waLink();
+  const cardImg = (SERVICE_IMAGES[s.slug] || "/images/projects-concrete-work.webp").replace(".webp", "-card.webp");
   const img = SERVICE_IMAGES[s.slug] || "/images/projects-concrete-work.webp";
   const gallery = GALLERY_LABELS[s.slug] || [];
 
@@ -154,7 +155,7 @@ export default async function ServicePage({ params }) {
             <div className="gallery">
               {gallery.map((g, i) => (
                 <figure className="g-item" key={i}>
-                  <img src={i % 2 === 0 ? img : "/images/projects-concrete-work.webp"} alt={`${g} — ${s.name} by SANGHA BRO'S CONCRETE INC., Brampton`} width="1024" height="683" loading="lazy" />
+                  <img src={i % 2 === 0 ? cardImg : "/images/projects-concrete-work-card.webp"} alt={`${g} — ${s.name} by SANGHA BRO'S CONCRETE INC., Brampton`} width="1024" height="683" loading="lazy" />
                   <figcaption>{g} — Brampton & GTA</figcaption>
                 </figure>
               ))}

@@ -27,11 +27,11 @@ const CITY_COORDS = {
 
 function projectImage(caption) {
   const c = caption.toLowerCase();
-  if (c.includes("egress") || c.includes("window")) return "/images/service-egress-windows.webp";
-  if (c.includes("slab") || c.includes("pad") || c.includes("garage")) return "/images/service-concrete-slabs.webp";
-  if (c.includes("door")) return "/images/service-side-door-installation.webp";
-  if (c.includes("package") || c.includes("legal")) return "/images/legal-basement-package.webp";
-  return "/images/service-basement-side-entrance.webp";
+  if (c.includes("egress") || c.includes("window")) return "/images/service-egress-windows-card.webp";
+  if (c.includes("slab") || c.includes("pad") || c.includes("garage")) return "/images/service-concrete-slabs-card.webp";
+  if (c.includes("door")) return "/images/service-side-door-installation-card.webp";
+  if (c.includes("package") || c.includes("legal")) return "/images/legal-basement-package-card.webp";
+  return "/images/service-basement-side-entrance-card.webp";
 }
 
 export async function generateMetadata({ params }) {

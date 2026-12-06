@@ -8,16 +8,16 @@ export const revalidate = 60;
 
 function blogImage(slug) {
   const map = {
-    "basement-side-entrance-cost-ontario": "/images/service-basement-side-entrance.webp",
-    "egress-window-cost-ontario": "/images/service-egress-windows.webp",
-    "legal-basement-requirements-brampton-2026": "/images/legal-basement-package.webp",
-    "concrete-slab-cost-ontario": "/images/blog-concrete-cost.webp",
-    "brampton-two-unit-registration-step-by-step": "/images/service-city-permits.webp",
-    "window-well-drainage-weeping-tile": "/images/service-egress-windows.webp",
-    "second-unit-renovation-program-20000-loan": "/images/legal-basement-package.webp",
-    "finished-vs-unfinished-basement-side-entrance": "/images/service-basement-side-entrance.webp",
+    "basement-side-entrance-cost-ontario": "/images/service-basement-side-entrance-card.webp",
+    "egress-window-cost-ontario": "/images/service-egress-windows-card.webp",
+    "legal-basement-requirements-brampton-2026": "/images/legal-basement-package-card.webp",
+    "concrete-slab-cost-ontario": "/images/blog-concrete-cost-card.webp",
+    "brampton-two-unit-registration-step-by-step": "/images/service-city-permits-card.webp",
+    "window-well-drainage-weeping-tile": "/images/service-egress-windows-card.webp",
+    "second-unit-renovation-program-20000-loan": "/images/legal-basement-package-card.webp",
+    "finished-vs-unfinished-basement-side-entrance": "/images/service-basement-side-entrance-card.webp",
   };
-  return map[slug] || "/images/projects-concrete-work.webp";
+  return map[slug] || "/images/projects-concrete-work-card.webp";
 }
 
 export const metadata = {

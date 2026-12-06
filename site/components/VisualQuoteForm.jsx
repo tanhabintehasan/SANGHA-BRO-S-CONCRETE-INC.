@@ -2,12 +2,12 @@
 import { useId, useState } from "react";
 
 const SERVICE_CARDS = [
-  { name: "Side Entrance", img: "/images/service-basement-side-entrance.webp", alt: "Concrete steps for a basement side entrance" },
-  { name: "Side Door", img: "/images/service-side-door-installation.webp", alt: "Steel side door on a house" },
-  { name: "Enlargement of Windows", img: "/images/service-egress-windows.webp", alt: "Basement window well on a brick wall" },
-  { name: "Concrete Slabs", img: "/images/service-concrete-slabs.webp", alt: "Workers pouring a concrete slab" },
-  { name: "City Permits", img: "/images/service-city-permits.webp", alt: "Building permit blueprints" },
-  { name: "Legal Basement Package", img: "/images/legal-basement-package.webp", alt: "Renovated legal basement apartment" },
+  { name: "Side Entrance", img: "/images/service-basement-side-entrance-card.webp", alt: "Concrete steps for a basement side entrance" },
+  { name: "Side Door", img: "/images/service-side-door-installation-card.webp", alt: "Steel side door on a house" },
+  { name: "Enlargement of Windows", img: "/images/service-egress-windows-card.webp", alt: "Basement window well on a brick wall" },
+  { name: "Concrete Slabs", img: "/images/service-concrete-slabs-card.webp", alt: "Workers pouring a concrete slab" },
+  { name: "City Permits", img: "/images/service-city-permits-card.webp", alt: "Building permit blueprints" },
+  { name: "Legal Basement Package", img: "/images/legal-basement-package-card.webp", alt: "Renovated legal basement apartment" },
 ];
 
 export default function VisualQuoteForm() {
