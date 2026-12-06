@@ -21,19 +21,19 @@ const SERVICE_IMAGES = {
   "city-permits": "/images/service-city-permits.jpg",
 };
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
   const params = [];
-  for (const l of listLocations()) {
-    for (const s of listServices()) {
+  for (const l of await listLocations()) {
+    for (const s of await listServices()) {
       params.push({ slug: l.slug, service: s.slug });
     }
   }
   return params;
 }
 
-export function generateMetadata({ params }) {
-  const l = getLocation(params.slug);
-  const s = getService(params.service);
+export async function generateMetadata({ params }) {
+  const l = await getLocation(params.slug);
+  const s = await getService(params.service);
   if (!l || !s) return {};
   const angle = SERVICE_LOCATION_ANGLES[l.slug]?.[s.slug] || "";
   return {
@@ -43,19 +43,20 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function ServiceLocationPage({ params }) {
-  const l = getLocation(params.slug);
-  const s = getService(params.service);
+export default async function ServiceLocationPage({ params }) {
+  const l = await getLocation(params.slug);
+  const s = await getService(params.service);
   if (!l || !s || !s.active || !l.active) notFound();
 
   const d = s.data;
-  const settings = getSettings();
+  const settings = await getSettings();
+  const wa = await waLink(`Hi SANGHA BRO'S CONCRETE INC., I'm in ${l.name} and I need ${s.name.toLowerCase()} work. I can send 3 photos.`);
   const img = SERVICE_IMAGES[s.slug] || "/images/projects-concrete-work.jpg";
   const angle = SERVICE_LOCATION_ANGLES[l.slug]?.[s.slug] || d.short;
   const cityFaqs = CITY_SERVICE_FAQS[l.slug] || [];
   const faqs = [...cityFaqs, ...(d.faqs || []).slice(0, 4)];
-  const otherServices = listServices().filter((x) => x.slug !== s.slug);
-  const otherCities = listLocations().filter((x) => x.slug !== l.slug).slice(0, 5);
+  const otherServices = (await listServices()).filter((x) => x.slug !== s.slug);
+  const otherCities = (await listLocations()).filter((x) => x.slug !== l.slug).slice(0, 5);
 
   return (
     <>
@@ -174,7 +175,7 @@ export default function ServiceLocationPage({ params }) {
         <div className="codebox" style={{ marginTop: 30 }}>
           <h3>{l.name}'s fastest quote</h3>
           <p>
-            <a href={waLink(`Hi SANGHA BRO'S CONCRETE INC., I'm in ${l.name} and I need ${s.name.toLowerCase()} work. I can send 3 photos.`)}
+            <a href={wa}
                target="_blank" rel="noopener" data-event="whatsapp_click">
               WhatsApp us 3 photos of your {l.name} project
             </a>{" "}

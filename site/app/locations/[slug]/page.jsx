@@ -10,8 +10,8 @@ import DarkServiceMap from "@/components/DarkServiceMap.jsx";
 
 export const revalidate = 60;
 
-export function generateStaticParams() {
-  return listLocations().map((l) => ({ slug: l.slug }));
+export async function generateStaticParams() {
+  return (await listLocations()).map((l) => ({ slug: l.slug }));
 }
 
 const CITY_COORDS = {
@@ -34,8 +34,8 @@ function projectImage(caption) {
   return "/images/service-basement-side-entrance.jpg";
 }
 
-export function generateMetadata({ params }) {
-  const l = getLocation(params.slug);
+export async function generateMetadata({ params }) {
+  const l = await getLocation(params.slug);
   if (!l) return {};
   return {
     title: l.data.metaTitle,
@@ -44,13 +44,14 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function LocationPage({ params }) {
-  const l = getLocation(params.slug);
+export default async function LocationPage({ params }) {
+  const l = await getLocation(params.slug);
   if (!l) notFound();
   const d = l.data;
-  const settings = getSettings();
-  const services = listServices();
-  const allLocations = listLocations();
+  const settings = await getSettings();
+  const services = await listServices();
+  const allLocations = await listLocations();
+  const wa = await waLink(`Hi SANGHA BRO'S CONCRETE INC., I'm in ${l.name}. I'd like a free quote — I can send 3 photos of my project.`);
 
   return (
     <>
@@ -154,7 +155,7 @@ export default function LocationPage({ params }) {
         <div className="codebox" style={{ marginTop: 30 }}>
           <h3>{l.name}'s fastest quote</h3>
           <p>
-            <a href={waLink(`Hi SANGHA BRO'S CONCRETE INC., I'm in ${l.name}. I'd like a free quote — I can send 3 photos of my project.`)}
+            <a href={wa}
                target="_blank" rel="noopener" data-event="whatsapp_click">
               WhatsApp us 3 photos of your {l.name} project
             </a>{" "}

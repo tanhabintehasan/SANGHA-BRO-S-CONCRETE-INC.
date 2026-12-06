@@ -86,6 +86,12 @@ export function allSettings() {
   return Object.fromEntries(rows.map((r) => [r.key, r.value]));
 }
 
+export function updateAdminPasswordSqlite(password) {
+  const salt = crypto.randomBytes(16).toString("hex");
+  const passhash = crypto.scryptSync(password, salt, 64).toString("hex");
+  getDb().prepare("UPDATE admins SET passhash = ?, salt = ? WHERE id = 1").run(passhash, salt);
+}
+
 // --- Admin auth ---
 export function createAdmin(username, password) {
   const salt = crypto.randomBytes(16).toString("hex");

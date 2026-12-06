@@ -1,10 +1,9 @@
-import { hasAdmin } from "@/lib/db.js";
 import { seedIfEmpty } from "@/lib/seed/index.js";
 
 export const dynamic = "force-dynamic";
 
-export default function AdminLogin({ searchParams }) {
-  seedIfEmpty();
+export default async function AdminLogin({ searchParams }) {
+  await seedIfEmpty();
   const err = searchParams?.error;
   return (
     <div style={{ maxWidth: 420, margin: "40px auto" }}>

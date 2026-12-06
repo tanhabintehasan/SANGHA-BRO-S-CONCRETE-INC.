@@ -5,14 +5,14 @@ import Breadcrumbs from "@/components/Breadcrumbs.jsx";
 
 export const revalidate = 60;
 
-export function generateMetadata() {
-  const p = getPage("about");
+export async function generateMetadata() {
+  const p = await getPage("about");
   return { title: p.title, description: p.meta, alternates: { canonical: "/about" } };
 }
 
-export default function AboutPage() {
-  const p = getPage("about");
-  const settings = getSettings();
+export default async function AboutPage() {
+  const p = await getPage("about");
+  const settings = await getSettings();
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", href: "/" }, { name: "About", href: "/about" }])} />

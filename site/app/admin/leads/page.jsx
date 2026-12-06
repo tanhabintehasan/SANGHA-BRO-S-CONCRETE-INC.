@@ -1,23 +1,28 @@
-import { getDb } from "@/lib/db.js";
+import { listLeads, leadServiceNames } from "@/lib/content.js";
 import { requireAdmin, AdminNav } from "@/lib/admin.js";
 
 export const dynamic = "force-dynamic";
 
 const STATUSES = ["New", "Contacted", "Quoted", "Won", "Lost"];
 
-export default function LeadsInbox({ searchParams }) {
-  requireAdmin();
-  const db = getDb();
+function J(v, d) {
+  if (v == null) return d;
+  if (typeof v === "string") {
+    try { return JSON.parse(v); } catch { return d; }
+  }
+  return v;
+}
+
+export default async function LeadsInbox({ searchParams }) {
+  await requireAdmin();
   const filterService = searchParams?.service || "";
   const filterType = searchParams?.type || "";
 
-  let sql = "SELECT * FROM leads WHERE 1=1";
-  const args = [];
-  if (filterService) { sql += " AND service = ?"; args.push(filterService); }
-  if (filterType) { sql += " AND type = ?"; args.push(filterType); }
-  sql += " ORDER BY id DESC";
-  const leads = db.prepare(sql).all(...args);
-  const serviceNames = db.prepare("SELECT DISTINCT service FROM leads WHERE service != ''").all().map((r) => r.service);
+  const leads = await listLeads({
+    service: filterService || undefined,
+    type: filterType || undefined,
+  });
+  const serviceNames = await leadServiceNames();
 
   return (
     <>
@@ -40,16 +45,16 @@ export default function LeadsInbox({ searchParams }) {
       {leads.length === 0 && <p style={{ color: "var(--muted)" }}>No leads yet.</p>}
 
       {leads.map((lead) => {
-        const details = JSON.parse(lead.details || "{}");
-        const photos = JSON.parse(lead.photos || "[]");
+        const details = J(lead.details, {});
+        const photos = J(lead.photos, []);
         return (
           <div className="card" key={lead.id} style={{ marginBottom: 16 }}>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
               <strong style={{ fontSize: "1.05rem" }}>{lead.name}</strong>
               <span className={`badge ${lead.status}`}>{lead.status}</span>
-              <span className="badge" style={{ background: "var(--charcoal)", color: "var(--muted)" }}>{lead.type}</span>
-              {lead.service && <span className="badge" style={{ background: "var(--charcoal)", color: "var(--gold-bright)" }}>{lead.service}</span>}
-              <span style={{ marginLeft: "auto", color: "var(--muted)", fontSize: "0.82rem" }}>{lead.created_at}</span>
+              <span className="badge" style={{ background: "var(--paper)", color: "var(--muted)" }}>{lead.type}</span>
+              {lead.service && <span className="badge" style={{ background: "var(--paper)", color: "var(--gold-dark)" }}>{lead.service}</span>}
+              <span style={{ marginLeft: "auto", color: "var(--muted)", fontSize: "0.82rem" }}>{String(lead.created_at).slice(0, 16).replace("T", " ")}</span>
             </div>
             <p style={{ margin: "8px 0 0" }}>
               <a href={`tel:${lead.phone}`}>{lead.phone}</a>

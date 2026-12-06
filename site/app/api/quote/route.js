@@ -1,11 +1,9 @@
-import { getDb } from "@/lib/db.js";
-import { seedIfEmpty } from "@/lib/seed/index.js";
+import { createLead } from "@/lib/content.js";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request) {
   try {
-    seedIfEmpty();
     const fd = await request.formData();
     const name = String(fd.get("name") || "").trim();
     const phone = String(fd.get("phone") || "").trim();
@@ -21,12 +19,15 @@ export async function POST(request) {
       return Response.json({ error: "Consent is required (CASL)." }, { status: 400 });
     }
 
-    getDb()
-      .prepare(
-        `INSERT INTO leads (type, service, name, phone, email, message, details)
-         VALUES ('master', ?, ?, ?, ?, ?, ?)`
-      )
-      .run(service, name, phone, email, message, JSON.stringify({ consent: true, source: "master_form" }));
+    await createLead({
+      type: "master",
+      service,
+      name,
+      phone,
+      email,
+      message,
+      details: { consent: true, source: "master_form" },
+    });
 
     return Response.json({ ok: true });
   } catch (err) {

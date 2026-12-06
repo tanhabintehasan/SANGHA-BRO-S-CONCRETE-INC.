@@ -10,12 +10,12 @@ import Reveal from "@/components/Reveal.jsx";
 
 export const revalidate = 60;
 
-export function generateStaticParams() {
-  return listServices().map((s) => ({ slug: s.slug }));
+export async function generateStaticParams() {
+  return (await listServices()).map((s) => ({ slug: s.slug }));
 }
 
-export function generateMetadata({ params }) {
-  const s = getService(params.slug);
+export async function generateMetadata({ params }) {
+  const s = await getService(params.slug);
   if (!s) return {};
   return {
     title: s.data.metaTitle,
@@ -40,11 +40,12 @@ const GALLERY_LABELS = {
   "city-permits": ["BCIN-stamped drawing set", "Site plan & elevations", "Municipal inspection sign-off"],
 };
 
-export default function ServicePage({ params }) {
-  const s = getService(params.slug);
+export default async function ServicePage({ params }) {
+  const s = await getService(params.slug);
   if (!s) notFound();
   const d = s.data;
-  const settings = getSettings();
+  const settings = await getSettings();
+  const wa = await waLink();
   const img = SERVICE_IMAGES[s.slug] || "/images/projects-concrete-work.jpg";
   const gallery = GALLERY_LABELS[s.slug] || [];
 
@@ -173,7 +174,7 @@ export default function ServicePage({ params }) {
           <h3>Prefer to talk it through?</h3>
           <p>
             Call <a href={`tel:${phoneHref(settings.phone)}`}>{settings.phone}</a> (Mon–Sat, 7am–7pm) or{" "}
-            <a href={waLink()} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us 3 photos</a>{" "}
+            <a href={wa} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us 3 photos</a>{" "}
             of your project for a fast ballpark.
           </p>
           <p style={{ marginBottom: 0 }}>

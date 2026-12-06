@@ -14,15 +14,15 @@ function projectImage(caption) {
   return "/images/service-basement-side-entrance.jpg";
 }
 
-export function generateMetadata() {
-  const p = getPage("projects");
+export async function generateMetadata() {
+  const p = await getPage("projects");
   return { title: p.title, description: p.meta, alternates: { canonical: "/projects" } };
 }
 
-export default function ProjectsPage() {
-  const p = getPage("projects");
-  const services = listServices();
-  const locations = listLocations();
+export default async function ProjectsPage() {
+  const p = await getPage("projects");
+  const services = await listServices();
+  const locations = await listLocations();
 
   const items = [];
   for (const l of locations) {

@@ -1,11 +1,11 @@
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
-import { getDb, verifyToken } from "@/lib/db.js";
+import { verifyToken, saveContentRow } from "@/lib/content.js";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request) {
-  if (!verifyToken(cookies().get("sbc_admin")?.value)) {
+  if (!(await verifyToken(cookies().get("sbc_admin")?.value))) {
     return new Response("Unauthorized", { status: 401 });
   }
   const fd = await request.formData();
@@ -25,14 +25,7 @@ export async function POST(request) {
   }
   if (short) data.short = short;
 
-  const db = getDb();
-  if (original) {
-    db.prepare(`UPDATE ${table} SET slug = ?, name = ?, sort = ?, data = ? WHERE slug = ?`)
-      .run(slug, name, sort, JSON.stringify(data), original);
-  } else {
-    db.prepare(`INSERT OR REPLACE INTO ${table} (slug, name, sort, active, data) VALUES (?, ?, ?, 1, ?)`)
-      .run(slug, name, sort, JSON.stringify(data));
-  }
+  await saveContentRow(kind, { original_slug: original, slug, name, sort, data });
 
   revalidatePath("/", "layout");
   return Response.redirect(new URL("/admin/content", request.url), 303);

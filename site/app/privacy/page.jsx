@@ -3,13 +3,13 @@ import Breadcrumbs from "@/components/Breadcrumbs.jsx";
 
 export const revalidate = 60;
 
-export function generateMetadata() {
-  const p = getPage("privacy");
+export async function generateMetadata() {
+  const p = await getPage("privacy");
   return { title: p.title, description: p.meta, alternates: { canonical: "/privacy" } };
 }
 
-export default function PrivacyPage() {
-  const p = getPage("privacy");
+export default async function PrivacyPage() {
+  const p = await getPage("privacy");
   return (
     <div className="wrap section" style={{ maxWidth: 820 }}>
       <Breadcrumbs items={[{ name: "Privacy & CASL" }]} />

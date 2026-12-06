@@ -6,17 +6,17 @@ function esc(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-export function GET() {
+export async function GET() {
   const base = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
   const staticPages = ["", "/services", "/legal-basement-package", "/about", "/projects", "/blog", "/contact", "/quote", "/privacy"];
-  const serviceList = listServices();
-  const locationList = listLocations();
+  const serviceList = await listServices();
+  const locationList = await listLocations();
   const services = serviceList.map((s) => `/services/${s.slug}`);
   const locations = locationList.map((l) => `/locations/${l.slug}`);
   const serviceLocations = locationList.flatMap((l) =>
     serviceList.map((s) => `/locations/${l.slug}/${s.slug}`)
   );
-  const posts = listBlogPosts().map((p) => `/${p.slug}`);
+  const posts = (await listBlogPosts()).map((p) => `/${p.slug}`);
   const paths = [...staticPages, ...services, ...locations, ...serviceLocations, ...posts];
   const now = new Date().toISOString();
 

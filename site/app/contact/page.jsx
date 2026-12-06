@@ -6,15 +6,16 @@ import MasterQuoteForm from "@/components/MasterQuoteForm.jsx";
 
 export const revalidate = 60;
 
-export function generateMetadata() {
-  const p = getPage("contact");
+export async function generateMetadata() {
+  const p = await getPage("contact");
   return { title: p.title, description: p.meta, alternates: { canonical: "/contact" } };
 }
 
-export default function ContactPage() {
-  const p = getPage("contact");
-  const settings = getSettings();
-  const services = listServices();
+export default async function ContactPage() {
+  const p = await getPage("contact");
+  const settings = await getSettings();
+  const services = await listServices();
+  const wa = await waLink();
 
   return (
     <>
@@ -41,7 +42,7 @@ export default function ContactPage() {
           <div className="card">
             <h3>WhatsApp</h3>
             <p style={{ margin: 0 }}>
-              <a href={waLink()} target="_blank" rel="noopener" data-event="whatsapp_click">
+              <a href={wa} target="_blank" rel="noopener" data-event="whatsapp_click">
                 Send 3 photos for a fast ballpark
               </a>
             </p>

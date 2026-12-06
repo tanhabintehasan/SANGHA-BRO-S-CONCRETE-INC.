@@ -20,9 +20,10 @@ const NEXT_STEPS = [
   { title: "Written quote", text: "Line-itemed: scope, permits, materials, price. Compare it properly." },
 ];
 
-export default function QuotePage() {
-  const settings = getSettings();
-  const services = listServices();
+export default async function QuotePage() {
+  const settings = await getSettings();
+  const services = await listServices();
+  const wa = await waLink();
 
   return (
     <>
@@ -55,7 +56,7 @@ export default function QuotePage() {
             <div className="codebox">
               <h3>Faster: send 3 photos</h3>
               <p style={{ marginBottom: 0 }}>
-                <a href={waLink()} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us 3 photos</a>{" "}
+                <a href={wa} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us 3 photos</a>{" "}
                 of your foundation, side yard or basement — we quote from pictures
                 every day. Or call <a href={`tel:${phoneHref(settings.phone)}`}>{settings.phone}</a> (Mon–Sat, 7am–7pm).
               </p>

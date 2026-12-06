@@ -23,27 +23,27 @@ function blogImage(slug) {
   return map[slug] || "/images/projects-concrete-work.jpg";
 }
 
-export function generateStaticParams() {
-  return listBlogPosts().map((p) => ({ slug: p.slug.replace("blog/", "") }));
+export async function generateStaticParams() {
+  return (await listBlogPosts()).map((p) => ({ slug: p.slug.replace("blog/", "") }));
 }
 
-export function generateMetadata({ params }) {
-  const p = getPage(`blog/${params.slug}`);
+export async function generateMetadata({ params }) {
+  const p = await getPage(`blog/${params.slug}`);
   if (!p) return {};
   return { title: p.title, description: p.meta, alternates: { canonical: `/blog/${params.slug}` } };
 }
 
-export default function BlogPost({ params }) {
-  const p = getPage(`blog/${params.slug}`);
+export default async function BlogPost({ params }) {
+  const p = await getPage(`blog/${params.slug}`);
   if (!p) notFound();
-  const settings = getSettings();
+  const settings = await getSettings();
   const seed = SEED_BLOG.find((b) => b.slug === params.slug);
 
   return (
     <>
       <JsonLd
         data={[
-          articleSchema(p, `/blog/${params.slug}`),
+          await articleSchema(p, `/blog/${params.slug}`),
           faqSchema(p.faqs),
           breadcrumbSchema([
             { name: "Home", href: "/" },

@@ -27,8 +27,8 @@ export const metadata = {
   alternates: { canonical: "/blog" },
 };
 
-export default function BlogIndex() {
-  const posts = listBlogPosts();
+export default async function BlogIndex() {
+  const posts = await listBlogPosts();
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", href: "/" }, { name: "Blog", href: "/blog" }])} />

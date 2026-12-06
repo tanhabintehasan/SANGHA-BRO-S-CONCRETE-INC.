@@ -45,17 +45,18 @@ function AnalyticsLoader() {
   );
 }
 
-export default function RootLayout({ children }) {
-  const settings = getSettings();
-  const services = listServices();
-  const locations = listLocations();
+export default async function RootLayout({ children }) {
+  const settings = await getSettings();
+  const services = await listServices();
+  const locations = await listLocations();
   const s = { ...settings, phoneHref: phoneHref(settings.phone) };
-  const wa = waLink();
+  const wa = await waLink();
+  const org = await orgSchema();
 
   return (
     <html lang="en-CA">
       <body>
-        <JsonLd data={orgSchema()} />
+        <JsonLd data={org} />
         <AnalyticsLoader />
         <Header settings={s} services={services} locations={locations} />
         <main>{children}</main>

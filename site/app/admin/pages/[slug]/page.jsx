@@ -4,10 +4,10 @@ import { requireAdmin, AdminNav } from "@/lib/admin.js";
 
 export const dynamic = "force-dynamic";
 
-export default function EditPage({ params }) {
-  requireAdmin();
+export default async function EditPage({ params }) {
+  await requireAdmin();
   const slug = decodeURIComponent(params.slug);
-  const p = getPage(slug);
+  const p = await getPage(slug);
   if (!p) notFound();
 
   return (

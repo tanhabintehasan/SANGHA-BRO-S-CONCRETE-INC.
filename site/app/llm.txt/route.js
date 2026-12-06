@@ -2,10 +2,10 @@ import { getSettings, listServices, listLocations } from "@/lib/content.js";
 
 export const revalidate = 3600;
 
-export function GET() {
-  const s = getSettings();
-  const services = listServices();
-  const locations = listLocations();
+export async function GET() {
+  const s = await getSettings();
+  const services = await listServices();
+  const locations = await listLocations();
 
   const lines = [
     `# ${s.business_name}`,

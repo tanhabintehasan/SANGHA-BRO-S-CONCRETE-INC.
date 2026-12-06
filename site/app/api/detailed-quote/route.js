@@ -1,8 +1,7 @@
 import path from "node:path";
 import fs from "node:fs";
 import crypto from "node:crypto";
-import { getDb } from "@/lib/db.js";
-import { seedIfEmpty } from "@/lib/seed/index.js";
+import { createLead, attachLeadPhotos } from "@/lib/content.js";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +12,6 @@ const MAX_SIZE = 10 * 1024 * 1024; // 10MB each
 
 export async function POST(request) {
   try {
-    seedIfEmpty();
     const fd = await request.formData();
     const name = String(fd.get("name") || "").trim();
     const phone = String(fd.get("phone") || "").trim();
@@ -31,26 +29,26 @@ export async function POST(request) {
       return Response.json({ error: "Consent is required (CASL)." }, { status: 400 });
     }
 
-    // Collect everything else as structured details
     const details = { consent: true };
     for (const [k, v] of fd.entries()) {
       if (["name", "phone", "email", "address", "message", "serviceName", "serviceKey", "consent", "photos"].includes(k)) continue;
       if (typeof v === "string" && v.trim()) details[k] = v.trim();
     }
 
-    const db = getDb();
-    const result = db
-      .prepare(
-        `INSERT INTO leads (type, service, name, phone, email, message, address, details)
-         VALUES ('detailed', ?, ?, ?, ?, ?, ?, ?)`
-      )
-      .run(serviceName || serviceKey, name, phone, email, message, address, JSON.stringify(details));
-    const leadId = Number(result.lastInsertRowid);
+    const leadId = await createLead({
+      type: "detailed",
+      service: serviceName || serviceKey,
+      name,
+      phone,
+      email,
+      message,
+      address,
+      details,
+    });
 
-    // Save photos
     const photos = fd.getAll("photos").filter((f) => f && typeof f !== "string" && f.size > 0);
     const saved = [];
-    if (photos.length) {
+    if (photos.length && leadId) {
       const dir = path.join(UPLOAD_ROOT, String(leadId));
       fs.mkdirSync(dir, { recursive: true });
       for (const file of photos.slice(0, MAX_FILES)) {
@@ -62,9 +60,7 @@ export async function POST(request) {
         fs.writeFileSync(path.join(dir, fname), buf);
         saved.push(`/api/uploads/${leadId}/${fname}`);
       }
-      if (saved.length) {
-        db.prepare("UPDATE leads SET photos = ? WHERE id = ?").run(JSON.stringify(saved), leadId);
-      }
+      if (saved.length) await attachLeadPhotos(leadId, saved);
     }
 
     return Response.json({ ok: true, leadId, photos: saved.length });

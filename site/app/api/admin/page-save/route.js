@@ -1,11 +1,11 @@
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
-import { getDb, verifyToken } from "@/lib/db.js";
+import { verifyToken, savePage } from "@/lib/content.js";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request) {
-  if (!verifyToken(cookies().get("sbc_admin")?.value)) {
+  if (!(await verifyToken(cookies().get("sbc_admin")?.value))) {
     return new Response("Unauthorized", { status: 401 });
   }
   const fd = await request.formData();
@@ -21,17 +21,14 @@ export async function POST(request) {
     })
     .filter((f) => f.q && f.a);
 
-  getDb()
-    .prepare("UPDATE pages SET title = ?, meta = ?, h1 = ?, intro = ?, body = ?, faqs = ? WHERE slug = ?")
-    .run(
-      String(fd.get("title") || ""),
-      String(fd.get("meta") || ""),
-      String(fd.get("h1") || ""),
-      String(fd.get("intro") || ""),
-      String(fd.get("body") || ""),
-      JSON.stringify(faqs),
-      slug
-    );
+  await savePage(slug, {
+    title: String(fd.get("title") || ""),
+    meta: String(fd.get("meta") || ""),
+    h1: String(fd.get("h1") || ""),
+    intro: String(fd.get("intro") || ""),
+    body: String(fd.get("body") || ""),
+    faqs,
+  });
 
   // Re-render the affected public routes
   const path = slug === "home" ? "/" : `/${slug}`;

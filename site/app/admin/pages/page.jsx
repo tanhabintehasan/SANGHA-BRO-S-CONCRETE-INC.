@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { getDb } from "@/lib/db.js";
+import { listPageRows } from "@/lib/content.js";
 import { requireAdmin, AdminNav } from "@/lib/admin.js";
 
 export const dynamic = "force-dynamic";
 
-export default function AdminPages() {
-  requireAdmin();
-  const pages = getDb().prepare("SELECT slug, title, h1 FROM pages ORDER BY slug").all();
+export default async function AdminPages() {
+  await requireAdmin();
+  const pages = await listPageRows();
   return (
     <>
       <h1 style={{ fontSize: "1.6rem" }}>Pages</h1>

@@ -29,9 +29,9 @@ const SERVICE_ALTS = {
   "city-permits": "Architectural blueprints — building permit drawings handled in Brampton",
 };
 
-export default function ServicesIndex() {
-  const services = listServices();
-  const settings = getSettings();
+export default async function ServicesIndex() {
+  const services = await listServices();
+  const settings = await getSettings();
 
   return (
     <>

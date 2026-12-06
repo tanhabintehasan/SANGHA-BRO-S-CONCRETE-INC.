@@ -1,13 +1,12 @@
-import { getDb } from "@/lib/db.js";
 import { listServices, listLocations } from "@/lib/content.js";
 import { requireAdmin, AdminNav } from "@/lib/admin.js";
 
 export const dynamic = "force-dynamic";
 
-export default function AdminContent({ searchParams }) {
-  requireAdmin();
-  const services = listServices(false);
-  const locations = listLocations(false);
+export default async function AdminContent({ searchParams }) {
+  await requireAdmin();
+  const services = await listServices(false);
+  const locations = await listLocations(false);
   const edit = searchParams?.edit || "";
 
   return (

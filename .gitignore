@@ -10,6 +10,11 @@ site/data/
 # Logs
 *.log
 
+# Environment secrets — NEVER commit
+.env
+.env.local
+.env*.local
+
 # OS files
 .DS_Store
 Thumbs.db

@@ -5,8 +5,9 @@ export const metadata = {
   robots: { index: false },
 };
 
-export default function ThankYouPage({ searchParams }) {
-  const settings = getSettings();
+export default async function ThankYouPage({ searchParams }) {
+  const settings = await getSettings();
+  const wa = await waLink();
   const type = searchParams?.type === "detailed" ? "detailed quote request" : "quote request";
   return (
     <div className="wrap section" style={{ maxWidth: 720, textAlign: "center" }}>
@@ -16,7 +17,7 @@ export default function ThankYouPage({ searchParams }) {
         within one business day. Want a faster answer?
       </p>
       <div className="hero-ctas" style={{ justifyContent: "center" }}>
-        <a className="btn btn-wa" href={waLink()} target="_blank" rel="noopener" data-event="whatsapp_click">
+        <a className="btn btn-wa" href={wa} target="_blank" rel="noopener" data-event="whatsapp_click">
           WhatsApp us 3 photos now
         </a>
         <a className="btn btn-outline" href={`tel:${phoneHref(settings.phone)}`} data-event="call_click">

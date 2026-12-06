@@ -9,8 +9,8 @@ import Reveal from "@/components/Reveal.jsx";
 
 export const revalidate = 60;
 
-export function generateMetadata() {
-  const p = getPage("home");
+export async function generateMetadata() {
+  const p = await getPage("home");
   return { title: p.title, description: p.meta, alternates: { canonical: "/" } };
 }
 
@@ -63,15 +63,16 @@ const COMPARE = [
   ["After the build", "Inspections booked & closed by us", "You chase the inspector"],
 ];
 
-export default function HomePage() {
-  const p = getPage("home");
-  const settings = getSettings();
-  const services = listServices();
-  const locations = listLocations();
+export default async function HomePage() {
+  const p = await getPage("home");
+  const settings = await getSettings();
+  const services = await listServices();
+  const locations = await listLocations();
+  const wa = await waLink();
 
   return (
     <>
-      <JsonLd data={[localBusinessSchema(), faqSchema(p.faqs), breadcrumbSchema([{ name: "Home", href: "/" }])]} />
+      <JsonLd data={[await localBusinessSchema(), faqSchema(p.faqs), breadcrumbSchema([{ name: "Home", href: "/" }])]} />
 
       {/* HERO — Bano/Cleannit pattern: pitch left, quote form right, above the fold */}
       <section className="hero">
@@ -124,7 +125,7 @@ export default function HomePage() {
                 <a className="btn btn-outline" href={`tel:${phoneHref(settings.phone)}`} data-event="call_click">
                   Call {settings.phone}
                 </a>
-                <a className="btn btn-wa" href={waLink()} target="_blank" rel="noopener" data-event="whatsapp_click">
+                <a className="btn btn-wa" href={wa} target="_blank" rel="noopener" data-event="whatsapp_click">
                   WhatsApp 3 Photos
                 </a>
               </div>

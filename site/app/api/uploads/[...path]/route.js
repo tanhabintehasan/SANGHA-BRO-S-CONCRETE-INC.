@@ -1,7 +1,7 @@
 import path from "node:path";
 import fs from "node:fs";
 import { cookies } from "next/headers";
-import { verifyToken } from "@/lib/db.js";
+import { verifyToken } from "@/lib/content.js";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +11,7 @@ const MIME = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
 // Lead photos are private — admin session required.
 export async function GET(request, { params }) {
   const token = cookies().get("sbc_admin")?.value;
-  if (!verifyToken(token)) {
+  if (!(await verifyToken(token))) {
     return new Response("Unauthorized", { status: 401 });
   }
   const parts = params.path || [];

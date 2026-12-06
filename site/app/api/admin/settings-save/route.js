@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
-import { setSetting, verifyToken } from "@/lib/db.js";
+import { setSetting, verifyToken } from "@/lib/content.js";
 
 export const dynamic = "force-dynamic";
 
@@ -11,12 +11,12 @@ const KEYS = [
 ];
 
 export async function POST(request) {
-  if (!verifyToken(cookies().get("sbc_admin")?.value)) {
+  if (!(await verifyToken(cookies().get("sbc_admin")?.value))) {
     return new Response("Unauthorized", { status: 401 });
   }
   const fd = await request.formData();
   for (const k of KEYS) {
-    if (fd.has(k)) setSetting(k, String(fd.get(k) || ""));
+    if (fd.has(k)) await setSetting(k, String(fd.get(k) || ""));
   }
   revalidatePath("/", "layout");
   return Response.redirect(new URL("/admin/settings?saved=1", request.url), 303);

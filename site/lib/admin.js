@@ -1,13 +1,13 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { verifyToken } from "./db.js";
+import { verifyToken } from "./content.js";
 
-export function requireAdmin() {
+export async function requireAdmin() {
   const token = cookies().get("sbc_admin")?.value;
-  if (!verifyToken(token)) redirect("/admin/login");
+  if (!(await verifyToken(token))) redirect("/admin/login");
 }
 
-export function isAdmin() {
+export async function isAdmin() {
   const token = cookies().get("sbc_admin")?.value;
   return verifyToken(token);
 }
@@ -26,7 +26,7 @@ export function AdminNav({ active }) {
   return (
     <nav className="admin-nav">
       {links.map(([label, href]) => (
-        <a key={href} href={href} style={label === active ? { borderColor: "var(--gold)", color: "var(--gold-bright)" } : {}}>
+        <a key={href} href={href} style={label === active ? { borderColor: "var(--gold)", color: "var(--gold-dark)", fontWeight: 700 } : {}}>
           {label}
         </a>
       ))}

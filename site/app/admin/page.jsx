@@ -1,18 +1,12 @@
-import { getDb } from "@/lib/db.js";
+import { leadStats, tableCounts } from "@/lib/content.js";
 import { requireAdmin, AdminNav } from "@/lib/admin.js";
 
 export const dynamic = "force-dynamic";
 
-export default function AdminDashboard() {
-  requireAdmin();
-  const db = getDb();
-  const total = db.prepare("SELECT COUNT(*) c FROM leads").get().c;
-  const fresh = db.prepare("SELECT COUNT(*) c FROM leads WHERE status = 'New'").get().c;
-  const master = db.prepare("SELECT COUNT(*) c FROM leads WHERE type = 'master'").get().c;
-  const detailed = db.prepare("SELECT COUNT(*) c FROM leads WHERE type = 'detailed'").get().c;
-  const pages = db.prepare("SELECT COUNT(*) c FROM pages").get().c;
-  const services = db.prepare("SELECT COUNT(*) c FROM services WHERE active = 1").get().c;
-  const locations = db.prepare("SELECT COUNT(*) c FROM locations WHERE active = 1").get().c;
+export default async function AdminDashboard() {
+  await requireAdmin();
+  const { total, fresh, master, detailed } = await leadStats();
+  const { pages, services, locations } = await tableCounts();
 
   return (
     <>

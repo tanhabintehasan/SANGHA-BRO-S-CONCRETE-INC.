@@ -1,4 +1,4 @@
-import { allSettings } from "@/lib/db.js";
+import { allSettingsAdmin } from "@/lib/content.js";
 import { requireAdmin, AdminNav } from "@/lib/admin.js";
 
 export const dynamic = "force-dynamic";
@@ -19,9 +19,9 @@ const FIELDS = [
   ["instagram", "Instagram URL"],
 ];
 
-export default function AdminSettings({ searchParams }) {
-  requireAdmin();
-  const s = allSettings();
+export default async function AdminSettings({ searchParams }) {
+  await requireAdmin();
+  const s = await allSettingsAdmin();
   return (
     <>
       <h1 style={{ fontSize: "1.6rem" }}>Global Settings</h1>

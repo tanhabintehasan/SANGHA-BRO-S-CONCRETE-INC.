@@ -7,8 +7,8 @@ import DetailedQuoteForm from "@/components/DetailedQuoteForm.jsx";
 
 export const revalidate = 60;
 
-export function generateMetadata() {
-  const p = getPage("legal-basement-package");
+export async function generateMetadata() {
+  const p = await getPage("legal-basement-package");
   return { title: p.title, description: p.meta, alternates: { canonical: "/legal-basement-package" } };
 }
 
@@ -19,9 +19,10 @@ const BUNDLE_FORM_FIELDS = [
   { name: "heardOfLoan", label: "Interested in Peel's $20,000 forgivable loan?", type: "select", options: ["Yes — tell me more", "No", "Already applied"] },
 ];
 
-export default function BundlePage() {
-  const p = getPage("legal-basement-package");
-  const settings = getSettings();
+export default async function BundlePage() {
+  const p = await getPage("legal-basement-package");
+  const settings = await getSettings();
+  const wa = await waLink();
 
   return (
     <>
@@ -115,7 +116,7 @@ export default function BundlePage() {
           <h3>One call starts it</h3>
           <p>
             Call <a href={`tel:${phoneHref(settings.phone)}`}>{settings.phone}</a> or{" "}
-            <a href={waLink()} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us 3 photos</a>{" "}
+            <a href={wa} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us 3 photos</a>{" "}
             of your basement and side yard. We'll tell you on the first call
             whether your home is a candidate.
           </p>
