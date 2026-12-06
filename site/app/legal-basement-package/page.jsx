@@ -56,7 +56,7 @@ export default async function BundlePage() {
           </div>
           <div>
             <img
-              src="/images/legal-basement-package.jpg"
+              src="/images/legal-basement-package.webp"
               alt="Renovated legal basement apartment interior — the result of the SANGHA BRO'S legal basement package in Brampton"
               width="1024" height="747" fetchPriority="high"
             />

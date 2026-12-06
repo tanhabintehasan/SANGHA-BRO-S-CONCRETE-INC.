@@ -14,11 +14,11 @@ import DetailedQuoteForm from "@/components/DetailedQuoteForm.jsx";
 export const revalidate = 60;
 
 const SERVICE_IMAGES = {
-  "basement-side-entrance": "/images/service-basement-side-entrance.jpg",
-  "side-door-installation": "/images/service-side-door-installation.jpg",
-  "egress-windows": "/images/service-egress-windows.jpg",
-  "concrete-slabs": "/images/service-concrete-slabs.jpg",
-  "city-permits": "/images/service-city-permits.jpg",
+  "basement-side-entrance": "/images/service-basement-side-entrance.webp",
+  "side-door-installation": "/images/service-side-door-installation.webp",
+  "egress-windows": "/images/service-egress-windows.webp",
+  "concrete-slabs": "/images/service-concrete-slabs.webp",
+  "city-permits": "/images/service-city-permits.webp",
 };
 
 export async function generateStaticParams() {
@@ -51,7 +51,7 @@ export default async function ServiceLocationPage({ params }) {
   const d = s.data;
   const settings = await getSettings();
   const wa = await waLink(`Hi SANGHA BRO'S CONCRETE INC., I'm in ${l.name} and I need ${s.name.toLowerCase()} work. I can send 3 photos.`);
-  const img = SERVICE_IMAGES[s.slug] || "/images/projects-concrete-work.jpg";
+  const img = SERVICE_IMAGES[s.slug] || "/images/projects-concrete-work.webp";
   const angle = SERVICE_LOCATION_ANGLES[l.slug]?.[s.slug] || d.short;
   const cityFaqs = CITY_SERVICE_FAQS[l.slug] || [];
   const faqs = [...cityFaqs, ...(d.faqs || []).slice(0, 4)];
@@ -127,7 +127,7 @@ export default async function ServiceLocationPage({ params }) {
           <p style={{ marginBottom: 0 }}>{l.data.housing}</p>
           <div className="split-img">
             <img
-              src="/images/projects-concrete-work.jpg"
+              src="/images/projects-concrete-work.webp"
               alt={`${s.name} crew at work on a ${l.name}-area project — SANGHA BRO'S CONCRETE INC.`}
               width="1024" height="681" loading="lazy"
               style={{ borderRadius: 12, border: "1px solid var(--line)" }}

@@ -25,11 +25,11 @@ export async function generateMetadata({ params }) {
 }
 
 const SERVICE_IMAGES = {
-  "basement-side-entrance": "/images/service-basement-side-entrance.jpg",
-  "side-door-installation": "/images/service-side-door-installation.jpg",
-  "egress-windows": "/images/service-egress-windows.jpg",
-  "concrete-slabs": "/images/service-concrete-slabs.jpg",
-  "city-permits": "/images/service-city-permits.jpg",
+  "basement-side-entrance": "/images/service-basement-side-entrance.webp",
+  "side-door-installation": "/images/service-side-door-installation.webp",
+  "egress-windows": "/images/service-egress-windows.webp",
+  "concrete-slabs": "/images/service-concrete-slabs.webp",
+  "city-permits": "/images/service-city-permits.webp",
 };
 
 const GALLERY_LABELS = {
@@ -46,7 +46,7 @@ export default async function ServicePage({ params }) {
   const d = s.data;
   const settings = await getSettings();
   const wa = await waLink();
-  const img = SERVICE_IMAGES[s.slug] || "/images/projects-concrete-work.jpg";
+  const img = SERVICE_IMAGES[s.slug] || "/images/projects-concrete-work.webp";
   const gallery = GALLERY_LABELS[s.slug] || [];
 
   return (
@@ -154,7 +154,7 @@ export default async function ServicePage({ params }) {
             <div className="gallery">
               {gallery.map((g, i) => (
                 <figure className="g-item" key={i}>
-                  <img src={i % 2 === 0 ? img : "/images/projects-concrete-work.jpg"} alt={`${g} — ${s.name} by SANGHA BRO'S CONCRETE INC., Brampton`} width="1024" height="683" loading="lazy" />
+                  <img src={i % 2 === 0 ? img : "/images/projects-concrete-work.webp"} alt={`${g} — ${s.name} by SANGHA BRO'S CONCRETE INC., Brampton`} width="1024" height="683" loading="lazy" />
                   <figcaption>{g} — Brampton & GTA</figcaption>
                 </figure>
               ))}

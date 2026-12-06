@@ -21,7 +21,7 @@ export default async function AboutPage() {
         <h1>{p.h1}</h1>
         <p className="lead">{p.intro}</p>
         <img
-          src="/images/about-family-crew-brampton.jpg"
+          src="/images/about-family-crew-brampton.webp"
           alt="A SANGHA BRO'S crew member cutting steel on a job site — real work, no subcontractors"
           width="1024" height="768"
           style={{ borderRadius: 12, border: "1px solid var(--line)", margin: "10px 0 26px" }}

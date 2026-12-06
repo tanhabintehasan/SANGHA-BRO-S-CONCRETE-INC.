@@ -25,7 +25,7 @@ export default async function ContactPage() {
         <h1>{p.h1}</h1>
         <p className="lead">{p.intro}</p>
         <img
-          src="/images/contact-office-brampton.jpg"
+          src="/images/contact-office-brampton.webp"
           alt="A suburban GTA home — the kind of property SANGHA BRO'S CONCRETE works on across Brampton"
           width="1024" height="768"
           style={{ borderRadius: 12, border: "1px solid var(--line)", margin: "10px 0 26px" }}

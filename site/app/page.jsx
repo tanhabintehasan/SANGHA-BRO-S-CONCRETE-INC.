@@ -16,11 +16,11 @@ export async function generateMetadata() {
 }
 
 const SERVICE_IMAGES = {
-  "basement-side-entrance": "/images/service-basement-side-entrance.jpg",
-  "side-door-installation": "/images/service-side-door-installation.jpg",
-  "egress-windows": "/images/service-egress-windows.jpg",
-  "concrete-slabs": "/images/service-concrete-slabs.jpg",
-  "city-permits": "/images/service-city-permits.jpg",
+  "basement-side-entrance": "/images/service-basement-side-entrance.webp",
+  "side-door-installation": "/images/service-side-door-installation.webp",
+  "egress-windows": "/images/service-egress-windows.webp",
+  "concrete-slabs": "/images/service-concrete-slabs.webp",
+  "city-permits": "/images/service-city-permits.webp",
 };
 
 const SERVICE_ALTS = {
@@ -114,7 +114,7 @@ export default async function HomePage() {
           <div className="split">
             <div className="split-img">
               <img
-                src="/images/hero-side-entrance-brampton.jpg"
+                src="/images/hero-side-entrance-brampton.webp"
                 alt="Mini excavator on a residential job site — the kind of machine we use for tight Brampton side-yard digs"
                 width="1024" height="683" loading="lazy"
               />
@@ -150,7 +150,7 @@ export default async function HomePage() {
               <div className="card" key={s.slug}>
                 <div className="card-img">
                   <img
-                    src={SERVICE_IMAGES[s.slug] || "/images/projects-concrete-work.jpg"}
+                    src={SERVICE_IMAGES[s.slug] || "/images/projects-concrete-work.webp"}
                     alt={SERVICE_ALTS[s.slug] || `${s.name} — SANGHA BRO'S CONCRETE INC., Brampton`}
                     width="1024" height="683" loading="lazy"
                   />
@@ -163,7 +163,7 @@ export default async function HomePage() {
             <div className="card" style={{ borderColor: "var(--gold)" }}>
               <div className="card-img">
                 <img
-                  src="/images/legal-basement-package.jpg"
+                  src="/images/legal-basement-package.webp"
                   alt="Renovated basement interior — the end result of the legal basement package in Brampton"
                   width="1024" height="747" loading="lazy"
                 />
@@ -257,7 +257,7 @@ export default async function HomePage() {
           <div className="split">
             <div className="split-img">
               <img
-                src="/images/projects-concrete-work.jpg"
+                src="/images/projects-concrete-work.webp"
                 alt="SANGHA BRO'S crew pouring a concrete slab with a pump truck — real job-site work across the GTA"
                 width="1024" height="681" loading="lazy"
               />
