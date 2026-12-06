@@ -21,6 +21,21 @@ Development: `npm run dev`
 - Global Settings: NAP, phone, WhatsApp — updates every `tel:`/`wa.me` link site-wide.
 - Schema: `/admin/schema` — one form feeds all JSON-LD; empty fields omitted.
 
+## Database — Supabase (production) / SQLite (local fallback)
+
+The site runs on **Supabase Postgres** when these env vars are set (in `.env.local` locally, or your host's env settings in production):
+
+| Var | Purpose |
+|---|---|
+| `SUPABASE_URL` | Project URL (https://uyhygaabnxdmwxanstcx.supabase.co) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Service role key — **server-side only, never expose** |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Anon key (reserved, not currently used client-side) |
+
+- Tables: `settings, pages, services, locations, leads, admins` — created once by `scripts/setup-supabase.mjs`.
+- Content **auto-seeds** into Supabase on first run (all pages, services, locations, blog posts, admin user).
+- Without env vars, the site falls back to local SQLite (`data/content.db`) — same content, zero config.
+- Lead photo uploads are stored on the server filesystem at `data/uploads/<leadId>/` in both modes (serve from a persistent disk).
+
 ## Environment variables
 
 | Var | Purpose |
