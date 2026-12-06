@@ -42,7 +42,14 @@ The site runs on **Supabase Postgres** when these env vars are set (in `.env.loc
 |---|---|
 | `NEXT_PUBLIC_BASE_URL` | Production domain — canonicals, sitemap, schema (default http://localhost:3000) |
 | `NEXT_PUBLIC_GA4_ID` | GA4 measurement ID — loads only after cookie consent |
+| `SMTP_USER` / `SMTP_PASS` | Lead notification emails. For Gmail: SMTP_USER = your Gmail, SMTP_PASS = a [Google App Password](https://myaccount.google.com/apppasswords) (not your login password). Recipients are editable in Admin → Settings (`notify_emails`). |
+| `SMTP_HOST` / `SMTP_PORT` | Optional — defaults to smtp.gmail.com:465 |
 | `ADMIN_SECRET` | Optional HMAC secret for admin sessions |
+
+### Vercel deployment checklist
+Set in Vercel → Project → Settings → Environment Variables:
+`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_BASE_URL`, `NEXT_PUBLIC_GA4_ID`, `SMTP_USER`, `SMTP_PASS`, `ADMIN_SECRET`.
+Note: lead photo uploads use the server filesystem — on Vercel (serverless) they don't persist between invocations; for full photo persistence deploy on a persistent-disk host, or ask for the Supabase Storage upgrade.
 
 ## Data
 
