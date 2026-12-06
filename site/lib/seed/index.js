@@ -19,6 +19,9 @@ const DEFAULT_SETTINGS = {
   facebook: "",
   instagram: "",
   logo_text: "SANGHA BRO'S",
+  notify_emails: "mohammadmuslimbenhasan@gmail.com, sanghabrosconcrete@gmail.com",
+  founder_name: "",
+  founding_year: "",
   schema_business_type: "GeneralContractor",
   schema_description:
     "Family-owned concrete contractor in Brampton, ON specializing in basement side entrances, egress windows, concrete slabs, side doors and city permit handling across the GTA.",
@@ -38,7 +41,29 @@ export async function seedIfEmpty() {
   } else {
     seedSqlite();
   }
+  await seedV2Neighbourhoods();
   seeded = true;
+}
+
+// v2: add neighbourhood lists to locations (upsert — preserves other tables)
+async function seedV2Neighbourhoods() {
+  const flagKey = "seeded_v2";
+  if (supa.supaReady()) {
+    if (await supa.getSetting(flagKey)) return;
+    await supa.upsertRow(
+      "locations",
+      SEED_LOCATIONS.map((l) => ({ slug: l.slug, name: l.name, sort: l.sort, active: true, data: l }))
+    );
+    await supa.setSetting(flagKey, "1");
+  } else {
+    if (sqlite.getSetting(flagKey)) return;
+    const db = sqlite.getDb();
+    const ins = db.prepare(
+      "INSERT OR REPLACE INTO locations (slug, name, sort, active, data) VALUES (?, ?, ?, 1, ?)"
+    );
+    for (const l of SEED_LOCATIONS) ins.run(l.slug, l.name, l.sort, JSON.stringify(l));
+    sqlite.setSetting(flagKey, "1");
+  }
 }
 
 async function seedSupa() {

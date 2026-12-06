@@ -1,4 +1,5 @@
 import { createLead } from "@/lib/content.js";
+import { sendLeadNotification } from "@/lib/mailer.js";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +29,11 @@ export async function POST(request) {
       message,
       details: { consent: true, source: "master_form" },
     });
+
+    sendLeadNotification({
+      type: "master", service, name, phone, email, message,
+      details: { source: "master_form" },
+    }).catch((e) => console.error("[mailer]", e.message));
 
     return Response.json({ ok: true });
   } catch (err) {

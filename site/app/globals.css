@@ -209,7 +209,7 @@ footer .nap { line-height: 1.8; }
   width: 58px; height: 58px; border-radius: 50%;
   background: var(--wa); display: flex; align-items: center; justify-content: center;
   box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-  animation: wa-pulse 2.4s infinite;
+  animation: wa-pulse 2.4s ease-out 3;
 }
 .wa-float svg { width: 30px; height: 30px; fill: #fff; }
 .wa-float:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
@@ -258,6 +258,22 @@ footer .nap { line-height: 1.8; }
 .modal-back { position: fixed; inset: 0; background: rgba(26,26,28,0.55); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; }
 .modal { background: #fff; border-radius: var(--radius); max-width: 640px; width: 100%; max-height: 92vh; overflow: auto; padding: 28px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
 .modal .close-x { position: absolute; top: 10px; right: 12px; background: none; border: 0; color: var(--muted); font-size: 1.7rem; cursor: pointer; min-width: 44px; min-height: 44px; }
+
+/* Visual quote form (hero) */
+.vq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.vq-card {
+  border: 2px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer;
+  padding: 0; overflow: hidden; text-align: left; font-family: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.vq-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.vq-card span {
+  display: block; padding: 8px 10px; font-size: 0.82rem; font-weight: 700;
+  color: var(--ink); line-height: 1.25;
+}
+.vq-card:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: var(--shadow); }
+.vq-card.selected { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+@media (max-width: 500px) { .vq-grid { grid-template-columns: repeat(2, 1fr); } }
 
 /* Scroll-reveal animation */
 .reveal {

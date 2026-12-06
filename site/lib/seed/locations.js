@@ -28,6 +28,7 @@ export const SEED_LOCATIONS = [
       { q: "Is a side entrance in Mississauga different from Brampton?", a: "The construction is the same; the paperwork is not. Mississauga has its own permit fee classes, drawing checklist and ePlans portal, and second units follow the City's registration rules. We handle the Mississauga-specific process in-house." },
       { q: "Can you legalize my Mississauga basement apartment?", a: "Yes — we bundle the side entrance, egress windows, floor slab and the full permit package for Mississauga second units, including the City's registration requirements. One crew, one permit track, one contract." },
     ],
+    neighbourhoods: ["Streetsville","Erin Mills","Meadowvale","Port Credit","Clarkson","Cooksville","Applewood","Lakeview","Malton","Churchill Meadows","Lisgar","East Credit"],
     nearby: ["Brampton", "Etobicoke", "Milton", "Oakville", "Toronto"],
   },
   {
@@ -57,6 +58,7 @@ export const SEED_LOCATIONS = [
       { q: "Who handles the Town of Caledon permit?", a: "We do. Caledon runs its own building department with its own forms, fees and inspectors, and we prepare the drawings, submit the application, and coordinate inspections in-house." },
       { q: "Do I need conservation authority approval to dig in Caledon?", a: "Only if your property sits in a regulated area near the Credit or Humber river systems. We screen the address against the regulated-area mapping at the free site visit and handle the clearance if it applies." },
     ],
+    neighbourhoods: ["Bolton","Caledon East","Mayfield West","Caledon Village","Alton","Terra Cotta","Inglewood","Palgrave"],
     nearby: ["Brampton", "Georgetown", "Orangeville", "Vaughan", "Milton"],
   },
   {
@@ -86,6 +88,7 @@ export const SEED_LOCATIONS = [
       { q: "My home backs onto the Credit River — does that affect the work?", a: "It can. Properties in Credit Valley Conservation's regulated area may need clearance before excavation. We check the regulated-area mapping for your address before quoting, and handle the clearance if it applies." },
       { q: "How far is Georgetown from your base?", a: "About 25 minutes from our Brampton headquarters — Georgetown is a regular route for our crews, not a special trip, so there is no travel premium in the quote." },
     ],
+    neighbourhoods: ["Downtown Georgetown","Georgetown South","Stewarttown","Glen Williams","Norval","Limehouse"],
     nearby: ["Brampton", "Milton", "Caledon", "Acton", "Mississauga"],
   },
   {
@@ -115,6 +118,7 @@ export const SEED_LOCATIONS = [
       { q: "Can I legalize a basement apartment in Milton?", a: "Yes, in most zones. Milton permits second units with registration, and the unit needs a separate entrance, OBC-compliant egress windows and fire separation. We bundle the entrance, windows, slab and permits into one package." },
       { q: "How long does a side entrance take in Milton?", a: "Construction is one to two weeks once the permit issues. Town of Milton review times vary with volume; we give you the current estimate at the quote stage and track the application ourselves." },
     ],
+    neighbourhoods: ["Scott","Harrison","Dempsey","Beaty","Coates","Clarke","Dorset Park","Old Milton","Timberlea","Brookville"],
     nearby: ["Brampton", "Mississauga", "Georgetown", "Oakville", "Caledon"],
   },
   {
@@ -144,6 +148,7 @@ export const SEED_LOCATIONS = [
       { q: "How much does a side entrance cost in Vaughan?", a: "The same honest range as the rest of the GTA — $10,000 to $15,000 for a full below-grade entrance including excavation, the cut, poured stairs, waterproofing, door and permits. Vaughan's wide lots rarely add the tight-access premium denser cities carry." },
       { q: "Who applies for the City of Vaughan permit?", a: "We do. Drawings, submission, examiner responses and inspection coordination through Vaughan's building standards department are all part of our in-house permit service." },
     ],
+    neighbourhoods: ["Woodbridge","Maple","Thornhill","Vellore Village","Sonoma Heights","Kleinburg","Concord","Patterson"],
     nearby: ["Brampton", "Toronto", "Etobicoke", "Richmond Hill", "Caledon"],
   },
   {
@@ -173,6 +178,7 @@ export const SEED_LOCATIONS = [
       { q: "Do you serve all Etobicoke neighbourhoods?", a: "Yes — Rexdale, Alderwood, Long Branch, Mimico, New Toronto, The Kingsway, Markland Wood and everywhere between. Our crews come down the 427 from Brampton daily." },
       { q: "Can you legalize my Etobicoke basement apartment?", a: "Yes. We bundle the side entrance, egress windows, floor slab and Toronto Building permit package for second units, and manage the inspections through final sign-off." },
     ],
+    neighbourhoods: ["Rexdale","Alderwood","Long Branch","Mimico","New Toronto","The Kingsway","Markland Wood","Islington","Humber Bay"],
     nearby: ["Brampton", "Mississauga", "Toronto", "Vaughan", "Oakville"],
   },
   {
@@ -202,6 +208,7 @@ export const SEED_LOCATIONS = [
       { q: "My Toronto house is 100 years old — can you still cut the foundation?", a: "Often yes, but older rubble or early concrete foundations get an engineer's detail first, and some walls tell us no. The free site visit gives you a straight answer before you spend on drawings." },
       { q: "Do tight downtown lots cost more?", a: "Access is the cost driver — hand-digging or smaller machines where a full excavator can't reach. We price the logistics honestly at the quote stage so there are no surprises on excavation day." },
     ],
+    neighbourhoods: ["East York","North York","Scarborough","York","The Danforth","Downsview","Weston","Swansea","High Park"],
     nearby: ["Brampton", "Etobicoke", "Vaughan", "Mississauga", "North York"],
   },
   {
@@ -231,6 +238,7 @@ export const SEED_LOCATIONS = [
       { q: "Is there a travel charge outside Brampton?", a: "No travel premium inside our service area. Our crews are on GTA roads daily, so a Mississauga or Vaughan job prices the same as a Brampton one." },
       { q: "What services do you offer across the GTA?", a: "The five on our card: side entrances (below-grade basement entrances), side doors, window enlargement and egress windows, concrete slabs, and city permit handling with drawings. Plus the legal basement package that bundles them for second units." },
     ],
+    neighbourhoods: ["Brampton","Mississauga","Caledon","Georgetown","Milton","Vaughan","Etobicoke","Toronto"],
     nearby: ["Brampton", "Mississauga", "Vaughan", "Toronto", "Milton", "Caledon"],
   },
 ];

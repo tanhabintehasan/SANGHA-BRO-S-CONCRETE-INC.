@@ -2,6 +2,7 @@ import path from "node:path";
 import fs from "node:fs";
 import crypto from "node:crypto";
 import { createLead, attachLeadPhotos } from "@/lib/content.js";
+import { sendLeadNotification } from "@/lib/mailer.js";
 
 export const dynamic = "force-dynamic";
 
@@ -62,6 +63,11 @@ export async function POST(request) {
       }
       if (saved.length) await attachLeadPhotos(leadId, saved);
     }
+
+    sendLeadNotification({
+      type: "detailed", service: serviceName || serviceKey, name, phone, email,
+      address, message, details, photos: saved,
+    }).catch((e) => console.error("[mailer]", e.message));
 
     return Response.json({ ok: true, leadId, photos: saved.length });
   } catch (err) {

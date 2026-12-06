@@ -92,7 +92,8 @@ export async function getSettings() {
   }
   const keys = [
     "business_name", "phone", "whatsapp", "email", "street", "city",
-    "province", "postal", "hours", "gbp_link", "facebook", "instagram", "logo_text",
+    "province", "postal", "hours", "gbp_link", "facebook", "instagram",
+    "logo_text", "founder_name", "founding_year", "notify_emails",
   ];
   const out = {};
   for (const k of keys) out[k] = await getSettingPlain(k);

@@ -6,6 +6,9 @@ export const dynamic = "force-dynamic";
 const FIELDS = [
   ["business_name", "Business name (NAP)"],
   ["logo_text", "Logo text"],
+  ["founder_name", "Founder name (E-E-A-T — shown on About + schema)"],
+  ["founding_year", "Founding year (e.g. 2019)"],
+  ["notify_emails", "Lead notification emails (comma-separated)"],
   ["phone", "Phone (display, e.g. 226-883-2185)"],
   ["whatsapp", "WhatsApp number (international, digits only, e.g. 12268832185)"],
   ["email", "Email"],

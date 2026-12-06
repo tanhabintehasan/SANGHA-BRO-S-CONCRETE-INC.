@@ -21,6 +21,10 @@ export async function orgSchema() {
     description: desc,
     telephone: s.phone,
     email: s.email,
+    ...(s.founder_name
+      ? { founder: { "@type": "Person", name: s.founder_name } }
+      : {}),
+    ...(s.founding_year ? { foundingDate: s.founding_year } : {}),
     address: {
       "@type": "PostalAddress",
       streetAddress: s.street,

@@ -5,7 +5,8 @@ import { setSetting, verifyToken } from "@/lib/content.js";
 export const dynamic = "force-dynamic";
 
 const KEYS = [
-  "business_name", "logo_text", "phone", "whatsapp", "email",
+  "business_name", "logo_text", "founder_name", "founding_year", "notify_emails",
+  "phone", "whatsapp", "email",
   "street", "city", "province", "postal", "hours",
   "gbp_link", "facebook", "instagram",
 ];

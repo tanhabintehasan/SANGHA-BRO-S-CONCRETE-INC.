@@ -29,10 +29,11 @@ export default async function AboutPage() {
         <div dangerouslySetInnerHTML={{ __html: p.body }} />
         <h2>The family behind the name</h2>
         <p style={{ color: "var(--muted)" }}>
-          SANGHA BRO'S is exactly what it sounds like — brothers. You deal
-          directly with the people doing the work, from the first site visit
-          to the last inspection. (Names and photos are added by the team in
-          the admin panel as they're published.)
+          SANGHA BRO'S is exactly what it sounds like — brothers.
+          {settings.founder_name && <> Founded by <strong>{settings.founder_name}</strong></>}
+          {settings.founding_year && <> in <strong>{settings.founding_year}</strong></>}.
+          You deal directly with the people doing the work, from the first site
+          visit to the last inspection.
         </p>
         <div className="grid cols-3">
           {[

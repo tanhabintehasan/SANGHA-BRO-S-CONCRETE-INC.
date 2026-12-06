@@ -4,6 +4,7 @@ import { localBusinessSchema, faqSchema, breadcrumbSchema } from "@/lib/schema.j
 import JsonLd from "@/components/JsonLd.jsx";
 import Faq from "@/components/Faq.jsx";
 import MasterQuoteForm from "@/components/MasterQuoteForm.jsx";
+import VisualQuoteForm from "@/components/VisualQuoteForm.jsx";
 import DarkServiceMap from "@/components/DarkServiceMap.jsx";
 import Reveal from "@/components/Reveal.jsx";
 
@@ -46,6 +47,12 @@ const WHY = [
   ["Brampton HQ", "Based at 8 Huttonville Dr — we're 20 minutes from most jobs we quote."],
   ["Free estimates", "Site visit and written quote, no obligation, no travel premium in our service area."],
   ["The legal-basement bundle", "Entrance + egress + slab + permits in one package — no other Brampton contractor offers it."],
+];
+
+const BRAMPTON_HOODS = [
+  "Bramalea", "Springdale", "Mount Pleasant", "Castlemore", "Fletcher's Meadow",
+  "Heart Lake", "Downtown Brampton", "Snelgrove", "Huttonville", "Credit Valley",
+  "Vales of Castlemore", "Bram West", "Sandalwood", "Madoc", "Fletcher's Creek",
 ];
 
 const STATS = [
@@ -95,7 +102,7 @@ export default async function HomePage() {
               </div>
             </div>
             <div>
-              <MasterQuoteForm services={services} />
+              <VisualQuoteForm />
             </div>
           </div>
         </div>
@@ -279,6 +286,16 @@ export default async function HomePage() {
               Serving the GTA from 8 Huttonville Dr, Brampton — gold markers are
               the cities we build in every week.
             </p>
+          </div>
+
+          <h3 style={{ marginTop: 34 }}>Inside Brampton, we serve every neighbourhood</h3>
+          <p style={{ color: "var(--muted)", maxWidth: 760 }}>
+            Brampton is home — our crews are in these neighbourhoods weekly, and
+            we know each area's housing stock, side-yard widths and permit
+            history:
+          </p>
+          <div className="trustbar" style={{ marginTop: 10 }}>
+            {BRAMPTON_HOODS.map((n) => <span key={n}>{n}</span>)}
           </div>
           </Reveal>
         </div>

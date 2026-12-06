@@ -135,6 +135,13 @@ export default async function ServiceLocationPage({ params }) {
           </div>
         </div>
 
+        {l.data.neighbourhoods?.length > 0 && (
+          <p style={{ color: "var(--muted)", fontSize: "0.95rem", marginTop: 6 }}>
+            <strong>We deliver {s.name.toLowerCase()} work across {l.name}:</strong>{" "}
+            {l.data.neighbourhoods.join(", ")}.
+          </p>
+        )}
+
         {d.process && (
           <>
             <h2>How a {l.name} {s.name.toLowerCase()} job runs</h2>

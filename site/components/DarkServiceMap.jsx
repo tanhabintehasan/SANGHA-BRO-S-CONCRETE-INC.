@@ -22,8 +22,7 @@ export default function DarkServiceMap({ center = [43.7, -79.65], zoom = 9, heig
 
     function init() {
       if (cancelled || !ref.current || mapRef.current) return;
-      const L = window.L;
-      const map = L.map(ref.current, {
+      const L = window.L;      const map = L.map(ref.current, {
         scrollWheelZoom: false,
         zoomControl: true,
       }).setView(center, zoom);
@@ -62,25 +61,41 @@ export default function DarkServiceMap({ center = [43.7, -79.65], zoom = 9, heig
       }
     }
 
-    if (window.L) {
-      init();
-      return;
+    // Lazy: only load Leaflet + tiles when the map nears the viewport
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        load();
+      },
+      { rootMargin: "300px" }
+    );
+    io.observe(el);
+
+    function load() {
+      if (window.L) {
+        init();
+        return;
+      }
+      if (!document.getElementById("leaflet-css")) {
+        const css = document.createElement("link");
+        css.id = "leaflet-css";
+        css.rel = "stylesheet";
+        css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+        document.head.appendChild(css);
+      }
+      const js = document.createElement("script");
+      js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+      js.onload = init;
+      js.onerror = () => setFailed(true);
+      document.body.appendChild(js);
     }
-    if (!document.getElementById("leaflet-css")) {
-      const css = document.createElement("link");
-      css.id = "leaflet-css";
-      css.rel = "stylesheet";
-      css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
-      document.head.appendChild(css);
-    }
-    const js = document.createElement("script");
-    js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
-    js.onload = init;
-    js.onerror = () => setFailed(true);
-    document.body.appendChild(js);
 
     return () => {
       cancelled = true;
+      io.disconnect();
       if (mapRef.current) {
         mapRef.current.remove();
         mapRef.current = null;

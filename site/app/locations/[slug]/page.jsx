@@ -106,6 +106,15 @@ export default async function LocationPage({ params }) {
         <h2>{l.name} housing stock & how we build for it</h2>
         <p>{d.housing}</p>
 
+        {d.neighbourhoods?.length > 0 && (
+          <>
+            <h3 style={{ marginTop: 26 }}>Neighbourhoods we serve in {l.name}</h3>
+            <div className="trustbar" style={{ marginTop: 4 }}>
+              {d.neighbourhoods.map((n) => <span key={n}>{n}</span>)}
+            </div>
+          </>
+        )}
+
         <h2>Our services in {l.name}</h2>
         <div className="grid cols-3">
           {services.map((s) => (
