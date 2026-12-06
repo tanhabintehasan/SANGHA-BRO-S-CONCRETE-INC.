@@ -35,3 +35,24 @@
 ## REMAINING HONEST GAPS
 - Blog posts are 600–900 words of dense, specific content; Phase 3 briefs targeted 1,000–1,400. Expand with project photos/case studies over the 90-day calendar rather than padding.
 - Gallery media are styled placeholders until real photos exist — publishing stock photos would violate the zero-fluff rule.
+
+---
+
+## FINAL LIGHTHOUSE EVIDENCE (live Vercel deploy, 2026-12-07, local headless Chrome)
+URL audited: https://sangha-bro-s-concrete-inc.vercel.app/
+
+| Metric | Mobile | Desktop |
+|---|---|---|
+| **Performance score** | **99/100** | **98/100** |
+| FCP | 1.5s | — |
+| LCP | 1.5s | — |
+| Total Blocking Time | 30ms | — |
+| CLS | 0 | — |
+| Speed Index | 2.5s | — |
+| Time to Interactive | 2.1s | — |
+
+Journey: 90 (baseline) → root-caused Speed Index via trace analysis (document
+streamed 8.2s because layout/page made ~30 sequential Supabase REST calls from
+Vercel to the Tokyo DB region) → added 60s in-memory query cache + WebP +
+card-size thumbnails + lazy map + capped animations → 99 mobile / 98 desktop.
+Evidence files: lh-final.json, lh-desktop.json.
