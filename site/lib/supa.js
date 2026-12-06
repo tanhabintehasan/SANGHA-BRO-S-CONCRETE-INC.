@@ -9,6 +9,20 @@ export function supaReady() {
   return Boolean(SUPA_URL && SUPA_KEY);
 }
 
+// Short-TTL in-memory cache — collapses dozens of sequential REST calls into a
+// few per render (matches the 60s ISR window).
+const cache = new Map();
+async function cached(key, fn, ttl = 60_000) {
+  const hit = cache.get(key);
+  if (hit && Date.now() - hit.t < ttl) return hit.v;
+  const v = await fn();
+  cache.set(key, { t: Date.now(), v });
+  return v;
+}
+export function invalidateCache() {
+  cache.clear();
+}
+
 const baseHeaders = () => ({
   apikey: SUPA_KEY,
   Authorization: `Bearer ${SUPA_KEY}`,
@@ -37,31 +51,35 @@ async function upsert(table, rows) {
 
 // --- Settings ---
 export async function getSetting(key, fallback = "") {
-  const rows = await req(`settings?select=value&key=eq.${encodeURIComponent(key)}`);
-  return rows?.length ? rows[0].value ?? fallback : fallback;
+  const rows = await cached("settings", () => req("settings?select=key,value"));
+  const found = (rows || []).find((r) => r.key === key);
+  return found ? found.value ?? fallback : fallback;
 }
 
 export async function setSetting(key, value) {
   await upsert("settings", { key, value: String(value) });
+  cache.delete("settings");
 }
 
 export async function allSettings() {
-  const rows = await req("settings?select=key,value");
+  const rows = await cached("settings", () => req("settings?select=key,value"));
   return Object.fromEntries((rows || []).map((r) => [r.key, r.value]));
 }
 
 // --- Pages ---
 export async function getPageRow(slug) {
-  const rows = await req(`pages?select=*&slug=eq.${encodeURIComponent(slug)}`);
-  return rows?.length ? rows[0] : null;
+  const rows = await cached("pages", () => req("pages?select=*"));
+  return (rows || []).find((r) => r.slug === slug) || null;
 }
 
 export async function listBlogRows() {
-  return req("pages?select=*&slug=like.blog/*&order=slug.desc");
+  const rows = await cached("pages", () => req("pages?select=*"));
+  return (rows || []).filter((r) => r.slug.startsWith("blog/")).sort((a, b) => b.slug.localeCompare(a.slug));
 }
 
 export async function listPageRows() {
-  return req("pages?select=slug,title,h1&order=slug");
+  const rows = await cached("pages", () => req("pages?select=slug,title,h1"));
+  return (rows || []).sort((a, b) => a.slug.localeCompare(b.slug));
 }
 
 export async function updatePageRow(slug, fields) {
@@ -69,21 +87,25 @@ export async function updatePageRow(slug, fields) {
     method: "PATCH",
     body: JSON.stringify(fields),
   });
+  cache.delete("pages");
 }
 
 // --- Services / Locations ---
 export async function getRowBySlug(table, slug) {
-  const rows = await req(`${table}?select=*&slug=eq.${encodeURIComponent(slug)}`);
-  return rows?.length ? rows[0] : null;
+  const rows = await listRows(table, false);
+  return (rows || []).find((r) => r.slug === slug) || null;
 }
 
 export async function listRows(table, activeOnly = true) {
-  const q = activeOnly ? "&active=eq.true" : "";
-  return req(`${table}?select=*${q}&order=sort.asc,name.asc`);
+  const rows = await cached(table, () => req(`${table}?select=*`));
+  return (rows || [])
+    .filter((r) => !activeOnly || r.active)
+    .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0) || String(a.name).localeCompare(b.name));
 }
 
 export async function upsertRow(table, row) {
   await upsert(table, row);
+  cache.delete(table);
 }
 
 export async function toggleRow(table, slug) {
@@ -93,10 +115,12 @@ export async function toggleRow(table, slug) {
     method: "PATCH",
     body: JSON.stringify({ active: !row.active }),
   });
+  cache.delete(table);
 }
 
 export async function deleteRow(table, slug) {
   await req(`${table}?slug=eq.${encodeURIComponent(slug)}`, { method: "DELETE" });
+  cache.delete(table);
 }
 
 // --- Leads ---
