@@ -60,7 +60,7 @@ export default function VisualQuoteForm() {
       </div>
 
       {step === 1 && (
-        <div className="vq-grid" role="listbox" aria-label="Choose a service">
+        <div className="vq-grid" role="group" aria-label="Choose a service">
           {SERVICE_CARDS.map((c) => (
             <button
               type="button"
