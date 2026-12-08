@@ -1,7 +1,7 @@
 import { getSetting, getSettings } from "./content.js";
 import { BUSINESS } from "./business.js";
 
-const BASE = process.env.NEXT_PUBLIC_BASE_URL || "";
+const BASE = process.env.NEXT_PUBLIC_BASE_URL || "https://sanghabrosconcrete.com";
 
 export async function orgSchema() {
   const s = await getSettings();

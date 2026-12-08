@@ -7,7 +7,7 @@ function esc(s) {
 }
 
 export async function GET() {
-  const base = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+  const base = process.env.NEXT_PUBLIC_BASE_URL || "https://sanghabrosconcrete.com";
   const staticPages = ["", "/services", "/legal-basement-package", "/about", "/projects", "/blog", "/contact", "/quote", "/privacy"];
   const serviceList = await listServices();
   const locationList = await listLocations();

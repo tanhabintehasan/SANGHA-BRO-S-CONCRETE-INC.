@@ -11,7 +11,7 @@ import { orgSchema } from "@/lib/schema.js";
 export const revalidate = 60;
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "https://sanghabrosconcrete.com"),
   title: {
     default: "SANGHA BRO'S CONCRETE INC. | Brampton Concrete Contractor",
     template: "%s | SANGHA BRO'S CONCRETE INC.",
