@@ -1,7 +1,7 @@
 export const revalidate = 3600;
 
 export function GET() {
-  const base = process.env.NEXT_PUBLIC_BASE_URL || "https://sanghabrosconcrete.com";
+  const base = process.env.NEXT_PUBLIC_BASE_URL || "https://www.sanghabrosconcrete.com";
   const body = `User-agent: *
 Allow: /
 Disallow: /admin
