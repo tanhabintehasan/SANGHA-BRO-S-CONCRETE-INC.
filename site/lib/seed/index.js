@@ -4,6 +4,10 @@ import { SEED_SERVICES } from "./services.js";
 import { SEED_LOCATIONS } from "./locations.js";
 import { SEED_PAGES } from "./pages.js";
 import { SEED_BLOG } from "./blog.js";
+import { BLOG30, BLOG30B } from "./blog30.js";
+import { BLOG30C } from "./blog30b.js";
+
+export const ALL_BLOG30 = [...BLOG30, ...BLOG30B, ...BLOG30C];
 
 const DEFAULT_SETTINGS = {
   business_name: "SANGHA BRO'S CONCRETE INC.",
@@ -42,7 +46,37 @@ export async function seedIfEmpty() {
     seedSqlite();
   }
   await seedV2Neighbourhoods();
+  await seedV3Blog();
   seeded = true;
+}
+
+// v3: 30 scheduled blog posts (auto-publish as dates pass)
+async function seedV3Blog() {
+  const flagKey = "seeded_v3";
+  const pages = ALL_BLOG30.map((b) => ({
+    slug: `blog/${b.slug}`,
+    title: b.title,
+    meta: b.meta,
+    h1: b.title,
+    intro: b.excerpt,
+    body: b.body,
+    faqs: b.faqs || [],
+  }));
+  if (supa.supaReady()) {
+    if (await supa.getSetting(flagKey)) return;
+    await supa.upsertRow("pages", pages);
+    await supa.setSetting(flagKey, "1");
+  } else {
+    if (sqlite.getSetting(flagKey)) return;
+    const db = sqlite.getDb();
+    const ins = db.prepare(
+      "INSERT OR IGNORE INTO pages (slug, title, meta, h1, intro, body, faqs) VALUES (?, ?, ?, ?, ?, ?, ?)"
+    );
+    for (const p of pages) {
+      ins.run(p.slug, p.title, p.meta, p.h1, p.intro, p.body, JSON.stringify(p.faqs));
+    }
+    sqlite.setSetting(flagKey, "1");
+  }
 }
 
 // v2: add neighbourhood lists to locations (upsert — preserves other tables)

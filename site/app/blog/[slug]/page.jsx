@@ -1,8 +1,12 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getPage, listBlogPosts, getSettings, phoneHref } from "@/lib/content.js";
+import {
+  getPage, listPublishedBlogPosts, getSettings, phoneHref,
+  getBlogImage, getBlogImageAlt, getBlogDateMap, isBlogPublished,
+} from "@/lib/content.js";
 import { articleSchema, faqSchema, breadcrumbSchema } from "@/lib/schema.js";
 import { SEED_BLOG } from "@/lib/seed/blog.js";
+import { ALL_BLOG30 } from "@/lib/seed/index.js";
 import JsonLd from "@/components/JsonLd.jsx";
 import Faq from "@/components/Faq.jsx";
 import Breadcrumbs from "@/components/Breadcrumbs.jsx";
@@ -10,6 +14,8 @@ import Breadcrumbs from "@/components/Breadcrumbs.jsx";
 export const revalidate = 60;
 
 function blogImage(slug) {
+  const img = getBlogImage(slug);
+  if (img) return img;
   const map = {
     "basement-side-entrance-cost-ontario": "/images/service-basement-side-entrance.webp",
     "egress-window-cost-ontario": "/images/service-egress-windows.webp",
@@ -23,21 +29,31 @@ function blogImage(slug) {
   return map[slug] || "/images/projects-concrete-work.webp";
 }
 
+function fmtDate(d) {
+  if (!d) return null;
+  return new Date(d + "T12:00:00").toLocaleDateString("en-CA", {
+    year: "numeric", month: "long", day: "numeric",
+  });
+}
+
 export async function generateStaticParams() {
-  return (await listBlogPosts()).map((p) => ({ slug: p.slug.replace("blog/", "") }));
+  return (await listPublishedBlogPosts()).map((p) => ({ slug: p.slug.replace("blog/", "") }));
 }
 
 export async function generateMetadata({ params }) {
   const p = await getPage(`blog/${params.slug}`);
-  if (!p) return {};
+  if (!p || !isBlogPublished(params.slug)) return {};
   return { title: p.title, description: p.meta, alternates: { canonical: `/blog/${params.slug}` } };
 }
 
 export default async function BlogPost({ params }) {
   const p = await getPage(`blog/${params.slug}`);
-  if (!p) notFound();
+  if (!p || !isBlogPublished(params.slug)) notFound();
   const settings = await getSettings();
-  const seed = SEED_BLOG.find((b) => b.slug === params.slug);
+  const seed =
+    SEED_BLOG.find((b) => b.slug === params.slug) ||
+    ALL_BLOG30.find((b) => b.slug === params.slug);
+  const pubDate = fmtDate(getBlogDateMap()[params.slug]);
 
   return (
     <>
@@ -55,10 +71,15 @@ export default async function BlogPost({ params }) {
       <div className="wrap section" style={{ maxWidth: 820 }}>
         <Breadcrumbs items={[{ name: "Blog", href: "/blog" }, { name: p.h1 }]} />
         <h1>{p.h1}</h1>
+        {pubDate && (
+          <p style={{ fontSize: "0.85rem", color: "var(--gold-dark)", fontWeight: 700, margin: "-8px 0 12px" }}>
+            Published {pubDate}
+          </p>
+        )}
         <img
           src={blogImage(params.slug)}
-          alt={`${p.h1} — illustrated guide by SANGHA BRO'S CONCRETE INC., Brampton`}
-          width="800" height="450"
+          alt={getBlogImageAlt(params.slug) || `${p.h1} — illustrated guide by SANGHA BRO'S CONCRETE INC., Brampton`}
+          width="1024" height="600"
           style={{ borderRadius: 12, border: "1px solid var(--line)", margin: "6px 0 22px" }}
         />
         <div className="codebox" style={{ margin: "10px 0 26px" }}>
@@ -77,7 +98,7 @@ export default async function BlogPost({ params }) {
             {seed?.relatedService ? (
               <Link href={seed.relatedService}>see the full service details</Link>
             ) : (
-              <Link href="/contact">request a free estimate</Link>
+              <Link href="/quote">request a free estimate</Link>
             )}
             . Free site visits across Brampton & the GTA.
           </p>

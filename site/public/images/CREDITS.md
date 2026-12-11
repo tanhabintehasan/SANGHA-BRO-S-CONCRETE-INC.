@@ -15,3 +15,6 @@ All photos are openly licensed (Creative Commons, commercial use allowed), sourc
 | contact-office-brampton.jpg | Suburban detached house | CC BY | https://www.flickr.com/photos/17573364@N00/501843266 |
 | projects-concrete-work.jpg | Crew pouring a large concrete slab | CC BY | https://www.flickr.com/photos/70020260@N04/28949709823 |
 | blog-concrete-cost.jpg | Ready-mix concrete batch plant | CC BY | https://www.flickr.com/photos/70020260@N04/9767236716 |
+| blog-flooding.jpg/.webp | Flooded residential backyards | CC BY | https://www.flickr.com/photos/52614599@N00/4439827560 |
+| blog-sump.jpg/.webp | Hose pumping water out of a basement | CC BY-ND | https://www.flickr.com/photos/55252106@N00/19254686931 |
+| blog-rebar.jpg/.webp | Rebar reinforcement cage interior | CC BY | https://www.flickr.com/photos/28364885@N02/51314665754 |

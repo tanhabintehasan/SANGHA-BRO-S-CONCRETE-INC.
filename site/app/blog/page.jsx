@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { listBlogPosts } from "@/lib/content.js";
+import { listPublishedBlogPosts, getBlogDateMap, getBlogImage, getBlogImageAlt } from "@/lib/content.js";
 import { breadcrumbSchema } from "@/lib/schema.js";
 import JsonLd from "@/components/JsonLd.jsx";
 import Breadcrumbs from "@/components/Breadcrumbs.jsx";
@@ -7,6 +7,8 @@ import Breadcrumbs from "@/components/Breadcrumbs.jsx";
 export const revalidate = 60;
 
 function blogImage(slug) {
+  const img = getBlogImage(slug);
+  if (img) return img.replace(".webp", "-card.webp");
   const map = {
     "basement-side-entrance-cost-ontario": "/images/service-basement-side-entrance-card.webp",
     "egress-window-cost-ontario": "/images/service-egress-windows-card.webp",
@@ -20,6 +22,13 @@ function blogImage(slug) {
   return map[slug] || "/images/projects-concrete-work-card.webp";
 }
 
+function fmtDate(d) {
+  if (!d) return null;
+  return new Date(d + "T12:00:00").toLocaleDateString("en-CA", {
+    year: "numeric", month: "short", day: "numeric",
+  });
+}
+
 export const metadata = {
   title: "Concrete & Legal Basement Guides for Brampton Homeowners",
   description:
@@ -28,7 +37,13 @@ export const metadata = {
 };
 
 export default async function BlogIndex() {
-  const posts = await listBlogPosts();
+  const posts = await listPublishedBlogPosts();
+  const dates = getBlogDateMap();
+  const sorted = [...posts].sort((a, b) => {
+    const da = dates[a.slug.replace("blog/", "")] || "2000-01-01";
+    const db = dates[b.slug.replace("blog/", "")] || "2000-01-01";
+    return db.localeCompare(da);
+  });
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", href: "/" }, { name: "Blog", href: "/blog" }])} />
@@ -37,17 +52,24 @@ export default async function BlogIndex() {
         <h1>Guides written by the crew, not a content farm</h1>
         <p className="lead" style={{ fontSize: "1.08rem" }}>
           Real Brampton costs, OBC numbers and permit processes — from the
-          family that actually cuts and pours this work every week.
+          family that actually cuts and pours this work every week. New guides
+          publish every two days.
         </p>
         <div className="grid cols-2" style={{ marginTop: 26 }}>
-          {posts.map((p) => {
+          {sorted.map((p) => {
             const slug = p.slug.replace("blog/", "");
+            const d = fmtDate(dates[slug]);
             return (
               <div className="card" key={p.slug}>
                 <div className="card-img">
-                  <img src={blogImage(slug)} alt={`${p.h1} — SANGHA BRO'S CONCRETE INC. guide`} width="800" height="450" loading="lazy" />
+                  <img
+                    src={blogImage(slug)}
+                    alt={getBlogImageAlt(slug) || `${p.h1} — SANGHA BRO'S CONCRETE INC. guide`}
+                    width="480" height="320" loading="lazy"
+                  />
                 </div>
                 <h3><Link href={`/blog/${slug}`}>{p.h1}</Link></h3>
+                {d && <p style={{ margin: 0, fontSize: "0.8rem", color: "var(--gold-dark)", fontWeight: 700 }}>{d}</p>}
                 <p style={{ color: "var(--muted)", margin: 0 }}>{p.intro}</p>
                 <Link className="card-link" href={`/blog/${slug}`}>Read the guide →</Link>
               </div>

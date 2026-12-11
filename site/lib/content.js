@@ -119,9 +119,39 @@ export async function fullAddress() {
   return `${street}, ${city}, ${province} ${postal}`;
 }
 
+// Blog scheduling — dates live in seed data; posts publish automatically as dates pass
+import { ALL_BLOG30 } from "./seed/index.js";
+
+const DATE_MAP = Object.fromEntries(ALL_BLOG30.map((b) => [b.slug, b.date]));
+const IMAGE_MAP = Object.fromEntries(ALL_BLOG30.map((b) => [b.slug, b.image]));
+const ALT_MAP = Object.fromEntries(ALL_BLOG30.map((b) => [b.slug, b.imageAlt]));
+
+export function getBlogDateMap() {
+  return DATE_MAP;
+}
+export function getBlogImage(slug) {
+  return IMAGE_MAP[slug] || null;
+}
+export function getBlogImageAlt(slug) {
+  return ALT_MAP[slug] || null;
+}
+
+function today() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+export function isBlogPublished(slug) {
+  const d = DATE_MAP[slug];
+  return !d || d <= today();
+}
+
+export async function listPublishedBlogPosts() {
+  const posts = await listBlogPosts();
+  return posts.filter((p) => isBlogPublished(p.slug.replace("blog/", "")));
+}
+
 // Auth passthroughs (async)
-export async function verifyAdmin(u, p) {
-  await ensure();
+export async function verifyAdmin(u, p) {  await ensure();
   return useSupa() ? supa.verifyAdmin(u, p) : sqlite.verifyAdmin(u, p);
 }
 export async function signToken(u) {

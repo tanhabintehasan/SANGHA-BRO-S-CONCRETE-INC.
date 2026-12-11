@@ -1,4 +1,4 @@
-import { listServices, listLocations, listBlogPosts } from "@/lib/content.js";
+import { listServices, listLocations, listPublishedBlogPosts } from "@/lib/content.js";
 
 export const revalidate = 3600;
 
@@ -16,7 +16,7 @@ export async function GET() {
   const serviceLocations = locationList.flatMap((l) =>
     serviceList.map((s) => `/locations/${l.slug}/${s.slug}`)
   );
-  const posts = (await listBlogPosts()).map((p) => `/${p.slug}`);
+  const posts = (await listPublishedBlogPosts()).map((p) => `/${p.slug}`);
   const paths = [...staticPages, ...services, ...locations, ...serviceLocations, ...posts];
   const now = new Date().toISOString();
 
