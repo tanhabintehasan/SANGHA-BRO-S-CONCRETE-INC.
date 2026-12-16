@@ -313,6 +313,73 @@ nav.main a, nav.main .dropbtn { transition: background 0.15s ease, color 0.15s e
 .stat { transition: border-color 0.18s ease, transform 0.18s ease; }
 .stat:hover { border-color: var(--gold); transform: translateY(-2px); }
 
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Manrope", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  line-height: 1.65;
+  font-size: 16.5px;
+}
+a { color: var(--gold-dark); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3, .btn, .logo, .sec-label .num, .stat .n, .step .num, .faq summary {
+  font-family: "Sora", "Segoe UI", system-ui, sans-serif;
+}
+h1 { letter-spacing: -1px; }
+h2 { letter-spacing: -0.5px; }
+
+/* Gold keyword underline accent on hero H1 */
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(transparent 68%, rgba(212, 169, 44, 0.45) 68%);
+}
+
+/* Service icon chip (gold badge on card images) */
+.card-img { position: relative; }
+.svc-icon {
+  position: absolute; left: 14px; bottom: -20px;
+  width: 46px; height: 46px; border-radius: 12px;
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  color: #241c00; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(138, 111, 29, 0.4);
+  border: 2px solid #fff;
+}
+.svc-icon svg { width: 26px; height: 26px; }
+.card h3 { margin-top: 14px; }
+
+/* Blueprint grid on alternating sections */
+.section.alt {
+  background:
+    linear-gradient(rgba(26,26,28,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,26,28,0.035) 1px, transparent 1px),
+    var(--paper);
+  background-size: 44px 44px, 44px 44px, auto;
+}
+
+/* Hero bottom edge — subtle angled cut */
+.hero { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), 0 100%); padding-bottom: 70px; }
+
+/* Stat count-up alignment */
+.stat .n-wrap { display: inline-flex; align-items: baseline; }
+.stat .n.suffix { font-size: 1.1rem; margin-left: 2px; }
+
+/* Gallery hover caption lift */
+.g-item { position: relative; overflow: hidden; }
+.g-item figcaption { transition: transform 0.2s ease, background 0.2s ease; }
+.g-item:hover figcaption { background: var(--ink); color: #f0e9d8; }
+
+/* Button sheen */
+.btn-gold { position: relative; overflow: hidden; }
+.btn-gold::after {
+  content: ""; position: absolute; top: 0; left: -80%;
+  width: 50%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.45), transparent);
+  transform: skewX(-20deg); transition: left 0.45s ease;
+}
+.btn-gold:hover::after { left: 130%; }
+
 /* Field note callout (blog E-E-A-T) */
 .fieldnote {
   position: relative;

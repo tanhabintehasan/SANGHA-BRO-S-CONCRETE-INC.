@@ -7,6 +7,16 @@ import MasterQuoteForm from "@/components/MasterQuoteForm.jsx";
 import VisualQuoteForm from "@/components/VisualQuoteForm.jsx";
 import DarkServiceMap from "@/components/DarkServiceMap.jsx";
 import Reveal from "@/components/Reveal.jsx";
+import ServiceIcon from "@/components/ServiceIcon.jsx";
+import Stats from "@/components/Stats.jsx";
+
+const SERVICE_ICONS = {
+  "basement-side-entrance": "stairs",
+  "side-door-installation": "door",
+  "egress-windows": "window",
+  "concrete-slabs": "slab",
+  "city-permits": "permit",
+};
 
 export const revalidate = 60;
 
@@ -96,9 +106,7 @@ export default async function HomePage() {
                 <span>✓ Brampton Family Team</span>
               </div>
               <div className="stats">
-                {STATS.map(([n, t]) => (
-                  <div className="stat" key={t}><div className="n">{n}</div><div className="t">{t}</div></div>
-                ))}
+                <Stats stats={STATS} />
               </div>
             </div>
             <div>
@@ -129,11 +137,9 @@ export default async function HomePage() {
                 paperwork left on your kitchen table.
               </p>
               <div className="hero-ctas">
+                <a className="btn btn-gold" href="/quote">Get a Free Estimate</a>
                 <a className="btn btn-outline" href={`tel:${phoneHref(settings.phone)}`} data-event="call_click">
                   Call {settings.phone}
-                </a>
-                <a className="btn btn-wa" href={wa} target="_blank" rel="noopener" data-event="whatsapp_click">
-                  WhatsApp 3 Photos
                 </a>
               </div>
             </div>
@@ -154,6 +160,7 @@ export default async function HomePage() {
                     alt={SERVICE_ALTS[s.slug] || `${s.name} — SANGHA BRO'S CONCRETE INC., Brampton`}
                     width="1024" height="683" loading="lazy"
                   />
+                  <ServiceIcon name={SERVICE_ICONS[s.slug] || "slab"} />
                 </div>
                 <h3>{s.name}</h3>
                 <p style={{ color: "var(--muted)", margin: 0 }}>{s.data.short}</p>
@@ -167,6 +174,7 @@ export default async function HomePage() {
                   alt="Renovated basement interior — the end result of the legal basement package in Brampton"
                   width="1024" height="747" loading="lazy"
                 />
+                <ServiceIcon name="bundle" />
               </div>
               <h3>Legal Basement Package</h3>
               <p style={{ color: "var(--muted)", margin: 0 }}>

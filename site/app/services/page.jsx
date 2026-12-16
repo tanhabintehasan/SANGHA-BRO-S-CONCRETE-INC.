@@ -3,6 +3,15 @@ import { listServices, getSettings, phoneHref } from "@/lib/content.js";
 import { breadcrumbSchema } from "@/lib/schema.js";
 import JsonLd from "@/components/JsonLd.jsx";
 import Breadcrumbs from "@/components/Breadcrumbs.jsx";
+import ServiceIcon from "@/components/ServiceIcon.jsx";
+
+const SERVICE_ICONS = {
+  "basement-side-entrance": "stairs",
+  "side-door-installation": "door",
+  "egress-windows": "window",
+  "concrete-slabs": "slab",
+  "city-permits": "permit",
+};
 
 export const revalidate = 60;
 
@@ -54,6 +63,7 @@ export default async function ServicesIndex() {
                   alt={SERVICE_ALTS[s.slug] || `${s.name} — SANGHA BRO'S CONCRETE INC., Brampton`}
                   width="1024" height="683" loading="lazy"
                 />
+                <ServiceIcon name={SERVICE_ICONS[s.slug] || "slab"} />
               </div>
               <h3>{s.name}</h3>
               <p style={{ color: "var(--muted)", margin: 0 }}>{s.data.short}</p>
@@ -69,6 +79,7 @@ export default async function ServicesIndex() {
                 alt="Renovated basement interior — the end result of the legal basement package in Brampton"
                 width="1024" height="747" loading="lazy"
               />
+              <ServiceIcon name="bundle" />
             </div>
             <h3>Legal Basement Package</h3>
             <p style={{ color: "var(--muted)", margin: 0 }}>
