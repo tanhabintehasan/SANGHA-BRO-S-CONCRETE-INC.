@@ -56,8 +56,8 @@ header.site {
   backdrop-filter: blur(8px);
 }
 .header-inner { display: flex; align-items: center; gap: 18px; padding: 12px 20px; max-width: var(--max); margin: 0 auto; }
-.logo { font-weight: 800; font-size: 1.12rem; color: var(--ink); letter-spacing: 0.3px; line-height: 1.1; }
-.logo small { display: block; font-size: 0.66rem; color: var(--gold-dark); letter-spacing: 2.5px; font-weight: 700; }
+.logo { display: flex; align-items: center; }
+.logo img { height: 46px; width: auto; display: block; }
 .logo:hover { text-decoration: none; }
 nav.main { margin-left: auto; display: flex; gap: 2px; align-items: center; }
 nav.main a, nav.main .dropbtn {

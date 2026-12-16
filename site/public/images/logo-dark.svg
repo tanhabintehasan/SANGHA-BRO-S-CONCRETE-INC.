@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" role="img" aria-label="SANGHA BRO'S CONCRETE INC. logo, reversed for dark backgrounds">
+  <rect x="2" y="10" width="60" height="60" rx="9" fill="#d4a92c"/>
+  <text x="32" y="43" font-family="Arial Black, Arial, sans-serif" font-size="24" font-weight="900" fill="#0b0b0c" text-anchor="middle">SB</text>
+  <g fill="#0b0b0c">
+    <rect x="14" y="58" width="9" height="5"/>
+    <rect x="23" y="53" width="9" height="5"/>
+    <rect x="32" y="48" width="9" height="5"/>
+    <rect x="41" y="43" width="9" height="5"/>
+  </g>
+  <text x="74" y="40" font-family="Arial Black, Arial, sans-serif" font-size="26" font-weight="900" fill="#f0e9d8" letter-spacing="0.5">SANGHA BRO&#8217;S</text>
+  <text x="76" y="62" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#d4a92c" letter-spacing="4">CONCRETE INC.</text>
+</svg>

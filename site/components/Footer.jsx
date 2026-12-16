@@ -5,7 +5,8 @@ export default function Footer({ settings, services, locations, waHref }) {
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <h3>{settings.business_name}</h3>
+            <img src="/images/logo-dark.svg" alt="SANGHA BRO'S CONCRETE INC." width="200" height="53" style={{ marginBottom: 14 }} />
+            <h3 className="sr-only" style={{ position: "absolute", left: -9999 }}>{settings.business_name}</h3>
             <p className="nap">
               {settings.street}<br />
               {settings.city}, {settings.province} {settings.postal}<br />

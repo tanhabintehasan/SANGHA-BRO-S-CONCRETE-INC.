@@ -19,6 +19,14 @@ export const metadata = {
   verification: {
     google: "vyE6TZ8J2PBHweWQqUgEIEbF7o7pEG1p89cqyXf4TSI",
   },
+  icons: {
+    icon: "/images/icon.svg",
+    apple: "/images/icon.svg",
+  },
+  openGraph: {
+    siteName: "SANGHA BRO'S CONCRETE INC.",
+    images: [{ url: "/images/logo.svg", width: 300, height: 80, alt: "SANGHA BRO'S CONCRETE INC. — Brampton concrete contractor" }],
+  },
 };
 
 function AnalyticsLoader() {

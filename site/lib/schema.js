@@ -18,6 +18,7 @@ export async function orgSchema() {
     "@type": ["Organization", type],
     "@id": `${BASE}/#organization`,
     name: s.business_name,
+    logo: `${BASE}/images/logo.svg`,
     description: desc,
     telephone: s.phone,
     email: s.email,

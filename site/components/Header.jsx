@@ -11,9 +11,8 @@ export default function Header({ settings, services, locations }) {
       </div>
       <header className="site">
         <div className="header-inner">
-          <a href="/" className="logo">
-            {settings.logo_text || "SANGHA BRO'S"}
-            <small>CONCRETE INC.</small>
+          <a href="/" className="logo" aria-label="SANGHA BRO'S CONCRETE INC. — home">
+            <img src="/images/logo.svg" alt="SANGHA BRO'S CONCRETE INC." width="190" height="51" />
           </a>
           <nav className="main" aria-label="Main">
             <div className="dropdown">
