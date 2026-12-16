@@ -62,13 +62,14 @@ export default async function LocationPage({ params }) {
           faqSchema(d.faqs),
           breadcrumbSchema([
             { name: "Home", href: "/" },
-            { name: "Service Areas", href: "/locations/gta" },
+            { name: "Service Areas", href: "/locations" },
             { name: l.name, href: `/locations/${l.slug}` },
           ]),
         ]}
       />
       <div className="wrap section">
-        <Breadcrumbs items={[{ name: "Service Areas" }, { name: l.name }]} />
+        <Link href="/locations" className="backlink">← Back to All Service Areas</Link>
+        <Breadcrumbs items={[{ name: "Service Areas", href: "/locations" }, { name: l.name }]} />
         <div className="hero-grid" style={{ marginBottom: 10 }}>
           <div>
             <h1>{d.h1}</h1>

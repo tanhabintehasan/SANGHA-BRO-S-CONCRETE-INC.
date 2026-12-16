@@ -235,7 +235,18 @@ footer .nap { line-height: 1.8; }
 /* Breadcrumbs */
 .crumbs { font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
 .crumbs a { color: var(--muted); }
+.crumbs a:hover { color: var(--gold-dark); }
 .crumbs span::before { content: "›"; margin: 0 8px; color: var(--gold); }
+
+/* Explicit back link */
+.backlink {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-bottom: 12px; font-weight: 700; font-size: 0.92rem;
+  color: var(--gold-dark); padding: 8px 14px 8px 0;
+  border-radius: 8px; min-height: 44px;
+  transition: transform 0.15s ease;
+}
+.backlink:hover { text-decoration: none; transform: translateX(-3px); }
 
 /* Gallery */
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }

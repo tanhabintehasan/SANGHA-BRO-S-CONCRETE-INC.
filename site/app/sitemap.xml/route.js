@@ -8,7 +8,7 @@ function esc(s) {
 
 export async function GET() {
   const base = process.env.NEXT_PUBLIC_BASE_URL || "https://www.sanghabrosconcrete.com";
-  const staticPages = ["", "/services", "/legal-basement-package", "/about", "/projects", "/blog", "/contact", "/quote", "/privacy"];
+  const staticPages = ["", "/services", "/locations", "/legal-basement-package", "/about", "/projects", "/blog", "/contact", "/quote", "/privacy"];
   const serviceList = await listServices();
   const locationList = await listLocations();
   const services = serviceList.map((s) => `/services/${s.slug}`);

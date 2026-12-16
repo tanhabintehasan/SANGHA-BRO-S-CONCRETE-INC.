@@ -28,6 +28,7 @@ export default function Header({ settings, services, locations }) {
             <div className="dropdown">
               <button className="dropbtn" type="button">Areas ▾</button>
               <div className="dropdown-menu">
+                <a href="/locations"><strong>All Areas</strong></a>
                 {locations.map((l) => (
                   <a key={l.slug} href={`/locations/${l.slug}`}>{l.name}</a>
                 ))}
