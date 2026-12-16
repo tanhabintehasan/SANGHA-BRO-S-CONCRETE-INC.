@@ -98,20 +98,29 @@ export default async function HomePage() {
             <div>
               <h1>{p.h1}</h1>
               <p className="lead">{p.intro}</p>
-              <div className="trustbar">
-                <span>✓ WSIB-Insured</span>
-                <span>✓ Permits & Drawings In-House</span>
-                <span>✓ OBC-Compliant Work</span>
-                <span>✓ Free Estimates</span>
-                <span>✓ Brampton Family Team</span>
-              </div>
-              <div className="stats">
-                <Stats stats={STATS} />
+              <div className="hero-ctas">
+                <a className="btn btn-gold" href="/quote">Get a Free Estimate</a>
+                <a className="btn btn-outline" href={`tel:${phoneHref(settings.phone)}`} data-event="call_click">
+                  Call {settings.phone}
+                </a>
               </div>
             </div>
             <div>
               <VisualQuoteForm />
             </div>
+          </div>
+
+          {/* Single proof band: badges + stats in one designed container */}
+          <div className="proof-band">
+            <div className="proof-badges">
+              <span>✓ WSIB-Insured</span>
+              <span>✓ Permits & Drawings In-House</span>
+              <span>✓ OBC-Compliant Work</span>
+              <span>✓ Free Estimates</span>
+              <span>✓ Brampton Family Team</span>
+            </div>
+            <div className="proof-divider" aria-hidden="true"></div>
+            <Stats stats={STATS} />
           </div>
         </div>
       </section>

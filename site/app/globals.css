@@ -427,6 +427,46 @@ table tr:last-child td strong { color: var(--gold-dark); }
 .statband .sb b { display: block; color: var(--gold-bright); font-size: 1.3rem; }
 .statband .sb span { color: #b8b4a8; font-size: 0.85rem; }
 
+/* Hero proof band — badges + stats in one dark container */
+.proof-band {
+  margin-top: 40px;
+  background: linear-gradient(135deg, #16161a 0%, #0b0b0c 100%);
+  border: 1px solid #2c2c31;
+  border-top: 3px solid var(--gold);
+  border-radius: 16px;
+  box-shadow: 0 14px 40px rgba(26, 26, 28, 0.18);
+  overflow: hidden;
+}
+.proof-badges {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 10px 26px; padding: 18px 24px;
+}
+.proof-badges span {
+  color: #f0e9d8; font-size: 0.88rem; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 7px;
+  white-space: nowrap;
+}
+.proof-badges span::first-letter { color: var(--gold-bright); font-weight: 800; }
+.proof-divider {
+  height: 1px; margin: 0 24px;
+  background: linear-gradient(90deg, transparent, rgba(212,169,44,0.5), transparent);
+}
+.proof-band .stats { margin: 0; border: 0; gap: 0; }
+.proof-band .stat {
+  background: transparent; border: 0; border-left: 1px solid #2c2c31;
+  border-radius: 0; padding: 18px 16px;
+}
+.proof-band .stat:first-child { border-left: 0; }
+.proof-band .stat .n, .proof-band .stat .n.suffix { color: var(--gold-bright); }
+.proof-band .stat .t { color: #b8b4a8; }
+.proof-band .stat:hover { border-color: #2c2c31; transform: none; }
+@media (max-width: 900px) {
+  .proof-band .stats { grid-template-columns: 1fr 1fr; }
+  .proof-band .stat { border-left: 0; border-top: 1px solid #2c2c31; }
+  .proof-badges { gap: 8px 16px; padding: 14px 16px; }
+  .proof-badges span { white-space: normal; }
+}
+
 /* Dark service map labels */
 .city-label {
   background: rgba(11, 11, 12, 0.85) !important;
