@@ -7,6 +7,7 @@ import Faq from "@/components/Faq.jsx";
 import Breadcrumbs from "@/components/Breadcrumbs.jsx";
 import DetailedQuoteForm from "@/components/DetailedQuoteForm.jsx";
 import Reveal from "@/components/Reveal.jsx";
+import { SERVICE_EXTRAS } from "@/lib/seed/serviceExtras.js";
 
 export const revalidate = 60;
 
@@ -121,6 +122,15 @@ export default async function ServicePage({ params }) {
             <h2>{sec.h2}</h2>
             <div dangerouslySetInnerHTML={{ __html: sec.html }} />
           </section>
+        ))}
+
+        {SERVICE_EXTRAS[s.slug]?.map((sec, i) => (
+          <Reveal key={`x${i}`}>
+            <section>
+              <h2>{sec.h2}</h2>
+              <div dangerouslySetInnerHTML={{ __html: sec.html }} />
+            </section>
+          </Reveal>
         ))}
 
         {d.process && (

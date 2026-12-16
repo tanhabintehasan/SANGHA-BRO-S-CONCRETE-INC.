@@ -5,6 +5,7 @@ import {
   getSettings, phoneHref, waLink,
 } from "@/lib/content.js";
 import { SERVICE_LOCATION_ANGLES, CITY_SERVICE_FAQS } from "@/lib/seed/serviceLocations.js";
+import { SERVICE_EXTRAS } from "@/lib/seed/serviceExtras.js";
 import { serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/schema.js";
 import JsonLd from "@/components/JsonLd.jsx";
 import Faq from "@/components/Faq.jsx";
@@ -141,6 +142,13 @@ export default async function ServiceLocationPage({ params }) {
             {l.data.neighbourhoods.join(", ")}.
           </p>
         )}
+
+        {SERVICE_EXTRAS[s.slug]?.map((sec, i) => (
+          <section key={`x${i}`}>
+            <h2>{sec.h2}</h2>
+            <div dangerouslySetInnerHTML={{ __html: sec.html }} />
+          </section>
+        ))}
 
         {d.process && (
           <>

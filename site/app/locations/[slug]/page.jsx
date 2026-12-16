@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getLocation, listLocations, listServices, getSettings, phoneHref, waLink } from "@/lib/content.js";
 import { faqSchema, breadcrumbSchema, serviceSchema } from "@/lib/schema.js";
+import { LOCATION_DEEP_DIVE } from "@/lib/seed/locationExtras.js";
 import JsonLd from "@/components/JsonLd.jsx";
 import Faq from "@/components/Faq.jsx";
 import Breadcrumbs from "@/components/Breadcrumbs.jsx";
@@ -105,6 +106,13 @@ export default async function LocationPage({ params }) {
 
         <h2>{l.name} housing stock & how we build for it</h2>
         <p>{d.housing}</p>
+
+        {LOCATION_DEEP_DIVE[l.slug] && (
+          <section>
+            <h2>{LOCATION_DEEP_DIVE[l.slug].h2}</h2>
+            <div dangerouslySetInnerHTML={{ __html: LOCATION_DEEP_DIVE[l.slug].html }} />
+          </section>
+        )}
 
         {d.neighbourhoods?.length > 0 && (
           <>

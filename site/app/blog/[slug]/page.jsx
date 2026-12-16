@@ -7,6 +7,7 @@ import {
 import { articleSchema, faqSchema, breadcrumbSchema } from "@/lib/schema.js";
 import { SEED_BLOG } from "@/lib/seed/blog.js";
 import { ALL_BLOG30 } from "@/lib/seed/index.js";
+import { BLOG_FIELD_NOTES } from "@/lib/seed/blogNotes.js";
 import JsonLd from "@/components/JsonLd.jsx";
 import Faq from "@/components/Faq.jsx";
 import Breadcrumbs from "@/components/Breadcrumbs.jsx";
@@ -90,6 +91,11 @@ export default async function BlogPost({ params }) {
           </p>
         </div>
         <div dangerouslySetInnerHTML={{ __html: p.body }} />
+        {BLOG_FIELD_NOTES[params.slug] && (
+          <div className="fieldnote">
+            <p>{BLOG_FIELD_NOTES[params.slug]}</p>
+          </div>
+        )}
         <Faq faqs={p.faqs} heading="Quick answers" />
         <div className="codebox">
           <h3>Get a real number for your house</h3>

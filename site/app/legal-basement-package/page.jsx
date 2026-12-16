@@ -104,6 +104,32 @@ export default async function BundlePage() {
 
         <BundleSections />
 
+        <section>
+          <h2>Where piecemeal second-unit projects actually break</h2>
+          <p>
+            We've been called in to rescue enough stalled legalizations to know
+            exactly where they break. The window installer cuts openings before
+            the drawings are approved — the examiner rejects the lintel detail
+            and the cut has to be documented after the fact. The excavation
+            crew digs the stairwell without the drain tie-in because "the
+            plumber does that" — except nobody hired a plumber. The designer
+            delivers drawings for a house that doesn't match the survey. Each
+            trade did their piece; nobody owned the system. A legal second unit
+            passes or fails as one system — entrance, egress, slab, fire
+            separation, registration — and it needs one accountable owner.
+          </p>
+          <div className="statband">
+            <div className="sb"><b>$19–24K</b><span>typical annual rent, Brampton registered unit</span></div>
+            <div className="sb"><b>$20K</b><span>Peel forgivable loan available</span></div>
+            <div className="sb"><b>1</b><span>contract, crew and permit track</span></div>
+            <div className="sb"><b>3–5</b><span>months, drawings to registration</span></div>
+          </div>
+          <p>
+            That owner is us: the same family crew that draws your permit set is
+            the crew standing in the excavation when the inspector arrives.
+          </p>
+        </section>
+
         <Faq faqs={p.faqs} heading="Legal basement package FAQs" />
 
         <DetailedQuoteForm
