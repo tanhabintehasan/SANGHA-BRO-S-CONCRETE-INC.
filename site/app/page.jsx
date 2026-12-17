@@ -42,21 +42,21 @@ const SERVICE_ALTS = {
 };
 
 const PROCESS = [
-  { title: "Free site visit", text: "We measure, check zoning feasibility and assess your foundation — at no charge." },
-  { title: "Written line-item quote", text: "Real numbers, itemized, in writing. No vague ranges, no pressure." },
-  { title: "Drawings & permits", text: "Our in-house designer prepares the set; we submit and track it with the City." },
-  { title: "The build", text: "Our own family crew excavates, cuts, forms and pours. No subcontractor roulette." },
-  { title: "Inspections", text: "We book and attend every municipal inspection through final sign-off." },
-  { title: "Handover", text: "Permit documents, warranty and care instructions — in one package." },
+  { title: "Free site visit", text: "Side-yard width, foundation depth and type, grading, utility flags, survey check — measured in about 40 minutes, at no charge." },
+  { title: "Written line-item quote", text: "Every item priced separately: excavation, lintel, 32 MPa pour, membrane, drain tie-in, door, permit fees. Compare it against anyone." },
+  { title: "Drawings & permits", text: "BCIN-coordinated set — site plan, floor plans, elevations, lintel details — submitted complete the first time. Brampton review: 8–12 weeks." },
+  { title: "The build", text: "Our own crew and machines: excavation and shoring, diamond-saw cut, poured stairs and walls, waterproofing, drainage. Typically 1–2 weeks." },
+  { title: "Inspections", text: "Footing stage, structure, and final — we book them, attend them, and fix anything the examiner flags. You never chase the City." },
+  { title: "Handover", text: "Permit sign-off documents, timestamped photos of footings and drainage, cure dates, and care instructions — one package for your records." },
 ];
 
 const WHY = [
-  ["WSIB-insured crews", "Full coverage on every job site — certificates with every quote."],
-  ["Permits handled in-house", "Drawings, submission, examiner responses, inspections. One contract covers it all."],
-  ["Punjabi-speaking family team", "The people who quote your job are the people who build it."],
-  ["Brampton HQ", "Based at 8 Huttonville Dr — we're 20 minutes from most jobs we quote."],
-  ["Free estimates", "Site visit and written quote, no obligation, no travel premium in our service area."],
-  ["The legal-basement bundle", "Entrance + egress + slab + permits in one package — no other Brampton contractor offers it."],
+  ["WSIB-insured, certificates upfront", "Every quote arrives with our WSIB clearance and $2M liability certificates attached — before we touch your yard."],
+  ["Permits from our own desk", "BCIN-coordinated drawings, submission, examiner responses, inspection booking. Brampton review runs 8–12 weeks — we track it, you don't."],
+  ["The crew you meet is the crew that builds", "The same family that measures your side yard on Monday is pouring your stairs the week the permit issues. No subcontractor roulette."],
+  ["Brampton HQ, 20 minutes out", "Based at 8 Huttonville Dr — Bramalea to Castlemore is our morning route, and there is no travel charge inside our 9-city service area."],
+  ["Written numbers, not ranges", "Your estimate is line-itemed: excavation, lintel, 32 MPa pour, membrane, drain tie-in, door, permit fees. The price we write is the price you pay."],
+  ["The bundle nobody else offers", "Side entrance + egress windows + slab + permits in one contract for legal second units — the only Brampton concrete contractor that packages it."],
 ];
 
 const BRAMPTON_HOODS = [
@@ -140,10 +140,11 @@ export default async function HomePage() {
               <div className="sec-label"><span className="num">01</span><span className="lbl">Who we are</span></div>
               <h2 style={{ marginTop: 0 }}>A Brampton family crew that cuts, pours & permits</h2>
               <p style={{ color: "var(--muted)" }}>
-                We run our own machines, our own saws and our own permit desk.
-                Every job starts with a free site visit and ends with a
-                signed-off municipal inspection — no subcontractors, no
-                paperwork left on your kitchen table.
+                We run our own mini excavator, our own diamond chain saws and
+                our own permit desk — no rentals billed to your job, no
+                subcontractors learning on your foundation. Every project starts
+                with a free site visit and ends with a signed-off municipal
+                inspection you can show your insurer and your buyer.
               </p>
               <div className="hero-ctas">
                 <a className="btn btn-gold" href="/quote">Get a Free Estimate</a>
@@ -156,9 +157,10 @@ export default async function HomePage() {
           <div className="sec-label"><span className="num">02</span><span className="lbl">Our services</span></div>
           <h2 style={{ marginTop: 0 }}>Our Concrete Services</h2>
           <p style={{ maxWidth: 760, color: "var(--muted)" }}>
-            Five services from our business card — each one permitted, inspected
-            and built by our own WSIB-insured crew, with the permit drawings and
-            city paperwork handled in-house.
+            The five services on our business card — from a $1,200 shed pad to a
+            full below-grade side entrance at $10,000–$15,000, permitted and
+            inspected. If it involves cutting, pouring or permitting concrete in
+            a Brampton basement, it's on this list; if it isn't, we don't do it.
           </p>
           <div className="grid cols-3">
             {services.map((s) => (
