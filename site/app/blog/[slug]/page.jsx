@@ -8,6 +8,7 @@ import { articleSchema, faqSchema, breadcrumbSchema } from "@/lib/schema.js";
 import { SEED_BLOG } from "@/lib/seed/blog.js";
 import { ALL_BLOG30 } from "@/lib/seed/index.js";
 import { BLOG_FIELD_NOTES } from "@/lib/seed/blogNotes.js";
+import { BLOG_IMAGES2 } from "@/lib/seed/blogImages2.js";
 import JsonLd from "@/components/JsonLd.jsx";
 import Faq from "@/components/Faq.jsx";
 import Breadcrumbs from "@/components/Breadcrumbs.jsx";
@@ -95,6 +96,19 @@ export default async function BlogPost({ params }) {
           <div className="fieldnote">
             <p>{BLOG_FIELD_NOTES[params.slug]}</p>
           </div>
+        )}
+        {BLOG_IMAGES2[params.slug] && (
+          <figure style={{ margin: "26px 0" }}>
+            <img
+              src={`/images/${BLOG_IMAGES2[params.slug].src}.webp`}
+              alt={BLOG_IMAGES2[params.slug].alt}
+              width="1024" height="683" loading="lazy"
+              style={{ borderRadius: 12, border: "1px solid var(--line)" }}
+            />
+            <figcaption style={{ fontSize: "0.82rem", color: "var(--muted)", marginTop: 8 }}>
+              {BLOG_IMAGES2[params.slug].alt}
+            </figcaption>
+          </figure>
         )}
         <Faq faqs={p.faqs} heading="Quick answers" />
         <div className="codebox">

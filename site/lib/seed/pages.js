@@ -3,13 +3,14 @@
 export const SEED_PAGES = [
   {
     slug: "home",
-    metaTitle: "Concrete Contractor Brampton | Side Entrances, Egress Windows, Slabs & Permits",
+    metaTitle: "SANGHA BRO'S CONCRETE INC. | Brampton Concrete Contractor",
     metaDesc:
       "SANGHA BRO'S CONCRETE INC. — Brampton's family concrete contractor. Side entrances, egress windows, concrete slabs & city permits handled in-house. Free estimates: 226-883-2185.",
-    h1: "Brampton Concrete Contractor — Side Entrances, Egress Windows, Slabs & Permits",
+    h1: "SANGHA BRO'S CONCRETE INC. — Brampton Concrete Contractor for Side Entrances, Egress Windows, Slabs & Permits",
     intro: `SANGHA BRO'S CONCRETE INC. is a family-run concrete contractor based at 8 Huttonville Drive in Brampton, serving the GTA. We cut and pour the five things that turn an Ontario basement into a legal, rentable second unit: below-grade side entrances, side doors, egress window enlargements, concrete slabs — and the city permits and drawings that make all of it legal. Our crew is WSIB-insured, and every estimate is free.`,
     body: "",
     faqs: [
+      { q: "Who is SANGHA BRO'S CONCRETE INC.?", a: "SANGHA BRO'S CONCRETE INC. — also searched as Sangha Bros Concrete or Sangha Brothers Concrete — is a family-run concrete contractor headquartered at 8 Huttonville Drive in Brampton, Ontario. We build basement side entrances, side doors, egress windows and concrete slabs, and handle city permits in-house across the GTA." },
       { q: "What services does SANGHA BRO'S CONCRETE offer?", a: "Five core services: below-grade basement side entrances, side door installation, window enlargement and egress windows, concrete slabs (basement floors, garage slabs, shed pads), and city permit handling with drawings. We also bundle them into a complete legal basement package for second units." },
       { q: "Where is SANGHA BRO'S CONCRETE located?", a: "Our headquarters is at 8 Huttonville Drive, Brampton, ON L6X 0C1. We serve Brampton, Mississauga, Caledon, Georgetown, Milton, Vaughan, Etobicoke and Toronto." },
       { q: "Are estimates really free?", a: "Yes. Every estimate starts with a free site visit where we measure, check zoning feasibility and assess your foundation — you get a written, line-itemed quote with no obligation." },
@@ -20,12 +21,13 @@ export const SEED_PAGES = [
   },
   {
     slug: "about",
-    metaTitle: "About Us | Punjabi-Speaking Family Concrete Contractor in Brampton",
+    metaTitle: "About SANGHA BRO'S CONCRETE INC. | Family Concrete Contractor Brampton",
     metaDesc:
       "Meet SANGHA BRO'S CONCRETE INC. — a Punjabi-speaking family concrete team from Brampton. WSIB-insured, permits handled in-house, serving the GTA.",
-    h1: "A Brampton Family That Cuts, Pours & Permits Concrete",
+    h1: "SANGHA BRO'S CONCRETE INC. — A Brampton Family That Cuts, Pours & Permits Concrete",
     intro: `SANGHA BRO'S CONCRETE INC. started the way most Brampton trades businesses do — family, a truck, and a reputation to protect in a community where everyone knows everyone. We're a brothers-led crew based on Huttonville Drive, and we built this company on the five concrete services Brampton homeowners actually need to unlock their basements.`,
-    body: `<p>In a city where more than half our neighbours are South Asian, being a <strong>Punjabi-speaking family team</strong> matters: when you're making a $15,000 decision about your foundation, nothing gets lost in translation between what you want and what we pour.</p>
+    body: `<p>You will find our full registered name — <strong>SANGHA BRO'S CONCRETE INC.</strong> — on every permit, drawing, invoice and inspection we handle. Some neighbours know us simply as Sangha Bros Concrete; some search for Sangha Brothers Concrete. Same family, same crew, same address on Huttonville Drive in Brampton.</p>
+<p>In a city where more than half our neighbours are South Asian, being a <strong>Punjabi-speaking family team</strong> matters: when you're making a $15,000 decision about your foundation, nothing gets lost in translation between what you want and what we pour.</p>
 <p>What makes us different from the average concrete crew is what happens before the concrete arrives. We prepare our own permit drawings, submit to the Brampton Building Division ourselves, and book our own inspections. When the City examiner has a question, they call us — not you. When the inspector shows up, we've already been there.</p>
 <p>Our differentiators, in plain terms:</p>
 <ul>

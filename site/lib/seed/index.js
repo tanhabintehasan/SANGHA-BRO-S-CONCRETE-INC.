@@ -47,7 +47,42 @@ export async function seedIfEmpty() {
   }
   await seedV2Neighbourhoods();
   await seedV3Blog();
+  await seedV4Brand();
   seeded = true;
+}
+
+// v4: brand-name optimization on home + about (upsert those two pages only)
+async function seedV4Brand() {
+  const flagKey = "seeded_v4";
+  const targets = SEED_PAGES.filter((p) => p.slug === "home" || p.slug === "about");
+  if (supa.supaReady()) {
+    if (await supa.getSetting(flagKey)) return;
+    await supa.upsertRow(
+      "pages",
+      targets.map((p) => ({
+        slug: p.slug,
+        title: p.metaTitle,
+        meta: p.meta || p.metaDesc || "",
+        h1: p.h1,
+        intro: p.intro || "",
+        body: p.body || "",
+        faqs: p.faqs || [],
+      }))
+    );
+    await supa.setSetting(flagKey, "1");
+  } else {
+    if (sqlite.getSetting(flagKey)) return;
+    const db = sqlite.getDb();
+    for (const p of targets) {
+      db.prepare(
+        "UPDATE pages SET title = ?, meta = ?, h1 = ?, intro = ?, body = ?, faqs = ? WHERE slug = ?"
+      ).run(
+        p.metaTitle, p.meta || p.metaDesc || "", p.h1,
+        p.intro || "", p.body || "", JSON.stringify(p.faqs || []), p.slug
+      );
+    }
+    sqlite.setSetting(flagKey, "1");
+  }
 }
 
 // v3: 30 scheduled blog posts (auto-publish as dates pass)

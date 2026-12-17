@@ -61,6 +61,12 @@ export default async function QuotePage() {
                 every day. Or call <a href={`tel:${phoneHref(settings.phone)}`}>{settings.phone}</a> (Mon–Sat, 7am–7pm).
               </p>
             </div>
+            <img
+              src="/images/about-family-crew-brampton.webp"
+              alt="The SANGHA BRO'S crew at work — the family that answers when you request a quote"
+              width="1024" height="768" loading="lazy"
+              style={{ borderRadius: 12, border: "1px solid var(--line)", marginTop: 24 }}
+            />
             <p style={{ color: "var(--muted)", fontSize: "0.92rem" }}>
               Have project details and photos ready? Use the detailed form on
               any <a href="/#services">service page</a> for the most accurate quote.

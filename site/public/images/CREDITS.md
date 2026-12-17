@@ -18,3 +18,4 @@ All photos are openly licensed (Creative Commons, commercial use allowed), sourc
 | blog-flooding.jpg/.webp | Flooded residential backyards | CC BY | https://www.flickr.com/photos/52614599@N00/4439827560 |
 | blog-sump.jpg/.webp | Hose pumping water out of a basement | CC BY-ND | https://www.flickr.com/photos/55252106@N00/19254686931 |
 | blog-rebar.jpg/.webp | Rebar reinforcement cage interior | CC BY | https://www.flickr.com/photos/28364885@N02/51314665754 |
+| blog-mixer.jpg/.webp | CEMEX ready-mix concrete truck on a city street | CC BY-ND | https://www.flickr.com/photos/27572989@N02/5616206975 |

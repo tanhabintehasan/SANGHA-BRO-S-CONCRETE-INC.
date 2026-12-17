@@ -35,6 +35,25 @@ export default async function LocationsIndex() {
           <DarkServiceMap center={[43.68, -79.6]} zoom={9} height={360} />
         </div>
 
+        <div className="split" style={{ margin: "30px 0" }}>
+          <div className="split-img">
+            <img
+              src="/images/projects-concrete-work.webp"
+              alt="SANGHA BRO'S crew pouring concrete on a GTA job site — the same crew serves every city we list"
+              width="1024" height="681" loading="lazy"
+            />
+          </div>
+          <div>
+            <h2 style={{ marginTop: 0 }}>One crew, every city</h2>
+            <p style={{ color: "var(--muted)" }}>
+              No subcontractors, no travel premiums, no "we don't go there." The
+              family crew that quotes your job in Brampton is the crew that
+              builds it in Mississauga, Milton or Toronto — with the permit
+              process for your specific city handled by our own desk.
+            </p>
+          </div>
+        </div>
+
         <div className="grid cols-3">
           {locations.map((l) => (
             <div className="card" key={l.slug}>
