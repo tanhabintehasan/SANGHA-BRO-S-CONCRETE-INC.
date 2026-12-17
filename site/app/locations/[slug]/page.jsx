@@ -1,19 +1,17 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getLocation, listLocations, listServices, getSettings, phoneHref, waLink } from "@/lib/content.js";
+import {
+  getLocation, listLocations, listServices, getSettings, phoneHref, waLink,
+} from "@/lib/content.js";
+import { LOCATION_DEEP_DIVE, LOCATION_HOOD_DETAILS, LOCATION_PROBLEMS } from "@/lib/seed/locationExtras.js";
 import { faqSchema, breadcrumbSchema, serviceSchema } from "@/lib/schema.js";
-import { LOCATION_DEEP_DIVE } from "@/lib/seed/locationExtras.js";
 import JsonLd from "@/components/JsonLd.jsx";
 import Faq from "@/components/Faq.jsx";
 import Breadcrumbs from "@/components/Breadcrumbs.jsx";
 import DetailedQuoteForm from "@/components/DetailedQuoteForm.jsx";
+import VisualQuoteForm from "@/components/VisualQuoteForm.jsx";
+import ServiceIcon from "@/components/ServiceIcon.jsx";
 import DarkServiceMap from "@/components/DarkServiceMap.jsx";
-
-export const revalidate = 60;
-
-export async function generateStaticParams() {
-  return (await listLocations()).map((l) => ({ slug: l.slug }));
-}
 
 const CITY_COORDS = {
   mississauga: [43.589, -79.644, 11],
@@ -26,6 +24,24 @@ const CITY_COORDS = {
   gta: [43.68, -79.6, 9],
 };
 
+export const revalidate = 60;
+
+const SERVICE_IMAGES = {
+  "basement-side-entrance": "/images/service-basement-side-entrance-card.webp",
+  "side-door-installation": "/images/service-side-door-installation-card.webp",
+  "egress-windows": "/images/service-egress-windows-card.webp",
+  "concrete-slabs": "/images/service-concrete-slabs-card.webp",
+  "city-permits": "/images/service-city-permits-card.webp",
+};
+
+const SERVICE_ICONS = {
+  "basement-side-entrance": "stairs",
+  "side-door-installation": "door",
+  "egress-windows": "window",
+  "concrete-slabs": "slab",
+  "city-permits": "permit",
+};
+
 function projectImage(caption) {
   const c = caption.toLowerCase();
   if (c.includes("egress") || c.includes("window")) return "/images/service-egress-windows-card.webp";
@@ -33,6 +49,10 @@ function projectImage(caption) {
   if (c.includes("door")) return "/images/service-side-door-installation-card.webp";
   if (c.includes("package") || c.includes("legal")) return "/images/legal-basement-package-card.webp";
   return "/images/service-basement-side-entrance-card.webp";
+}
+
+export async function generateStaticParams() {
+  return (await listLocations()).map((l) => ({ slug: l.slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -53,6 +73,9 @@ export default async function LocationPage({ params }) {
   const services = await listServices();
   const allLocations = await listLocations();
   const wa = await waLink(`Hi SANGHA BRO'S CONCRETE INC., I'm in ${l.name}. I'd like a free quote — I can send 3 photos of my project.`);
+  const deepDive = LOCATION_DEEP_DIVE[l.slug];
+  const hoodDetails = LOCATION_HOOD_DETAILS[l.slug] || [];
+  const updated = new Date().toLocaleDateString("en-CA", { year: "numeric", month: "long" });
 
   return (
     <>
@@ -70,32 +93,55 @@ export default async function LocationPage({ params }) {
       <div className="wrap section">
         <Link href="/locations" className="backlink">← Back to All Service Areas</Link>
         <Breadcrumbs items={[{ name: "Service Areas", href: "/locations" }, { name: l.name }]} />
-        <div className="hero-grid" style={{ marginBottom: 10 }}>
+
+        {/* LOCAL HERO — city pitch left, 2-step quote form right */}
+        <div className="hero-grid hero-form-grid" style={{ marginBottom: 10 }}>
           <div>
             <h1>{d.h1}</h1>
             <p className="lead">{d.intro}</p>
+            <p style={{ fontSize: "0.85rem", color: "var(--gold-dark)", fontWeight: 700 }}>
+              Updated for {updated} — pricing, neighbourhoods and permit details on this page are current.
+            </p>
+            <div className="trustbar">
+              <span>✓ WSIB-Insured</span>
+              <span>✓ Permits Handled In-House</span>
+              <span>✓ No Travel Premium</span>
+              <span>✓ Free Written Quote</span>
+            </div>
             <div className="hero-ctas">
-              <a className="btn btn-gold" href="#detailed-quote">Get a {l.name} Quote</a>
               <a className="btn btn-outline" href={`tel:${phoneHref(settings.phone)}`} data-event="call_click">
                 Call {settings.phone}
               </a>
-            </div>
-            <div className="trustbar">
-              <span>✓ Permits Handled In-House</span>
-              <span>✓ No Travel Premium</span>
+              <a className="btn btn-wa" href={wa} target="_blank" rel="noopener" data-event="whatsapp_click">
+                WhatsApp 3 Photos
+              </a>
             </div>
           </div>
           <div>
-            <DarkServiceMap
-              center={[CITY_COORDS[l.slug]?.[0] ?? 43.68, CITY_COORDS[l.slug]?.[1] ?? -79.55]}
-              zoom={CITY_COORDS[l.slug]?.[2] ?? 11}
-              focus={l.name}
-              height={300}
-            />
-            <p style={{ fontSize: "0.85rem", color: "var(--muted)", marginTop: 8, marginBottom: 0 }}>
-              Serving {l.name} from our Brampton HQ — no travel premium.
-            </p>
+            <VisualQuoteForm />
           </div>
+        </div>
+
+        {/* ONE CARD PER SERVICE → passes authority to each [Service] in [City] page */}
+        <h2>Our services in {l.name}</h2>
+        <div className="grid cols-3">
+          {services.map((s) => (
+            <div className="card" key={s.slug}>
+              <div className="card-img">
+                <img
+                  src={SERVICE_IMAGES[s.slug] || "/images/projects-concrete-work-card.webp"}
+                  alt={`${s.name} work in ${l.name} — SANGHA BRO'S CONCRETE INC.`}
+                  width="480" height="320" loading="lazy"
+                />
+                <ServiceIcon name={SERVICE_ICONS[s.slug] || "slab"} />
+              </div>
+              <h3>{s.name} in {l.name}</h3>
+              <p style={{ color: "var(--muted)", margin: 0 }}>{s.data.short}</p>
+              <Link className="card-link" href={`/locations/${l.slug}/${s.slug}`}>
+                {s.name} in {l.name} →
+              </Link>
+            </div>
+          ))}
         </div>
 
         <h2>{l.name} permit facts — what your project will need</h2>
@@ -108,38 +154,51 @@ export default async function LocationPage({ params }) {
         <h2>{l.name} housing stock & how we build for it</h2>
         <p>{d.housing}</p>
 
-        {LOCATION_DEEP_DIVE[l.slug] && (
+        {deepDive && (
           <section>
-            <h2>{LOCATION_DEEP_DIVE[l.slug].h2}</h2>
-            <div dangerouslySetInnerHTML={{ __html: LOCATION_DEEP_DIVE[l.slug].html }} />
+            <h2>{deepDive.h2}</h2>
+            <div dangerouslySetInnerHTML={{ __html: deepDive.html }} />
           </section>
         )}
 
-        {d.neighbourhoods?.length > 0 && (
-          <>
-            <h3 style={{ marginTop: 26 }}>Neighbourhoods we serve in {l.name}</h3>
-            <div className="trustbar" style={{ marginTop: 4 }}>
-              {d.neighbourhoods.map((n) => <span key={n}>{n}</span>)}
-            </div>
-          </>
+        {LOCATION_PROBLEMS[l.slug] && (
+          <section>
+            <h2>Common problems we fix in {l.name}</h2>
+            <ul>
+              {LOCATION_PROBLEMS[l.slug].map((p, i) => <li key={i}>{p}</li>)}
+            </ul>
+          </section>
         )}
 
-        <h2>Our services in {l.name}</h2>
-        <div className="grid cols-3">
-          {services.map((s) => (
-            <div className="card" key={s.slug}>
-              <h3>{s.name} in {l.name}</h3>
-              <p style={{ color: "var(--muted)", margin: 0 }}>{s.data.short}</p>
-              <Link className="card-link" href={`/locations/${l.slug}/${s.slug}`}>{s.name} in {l.name} →</Link>
+        {/* BANO-STYLE: per-neighbourhood detail paragraphs */}
+        {hoodDetails.length > 0 && (
+          <>
+            <h2>Neighbourhoods we serve in {l.name}</h2>
+            <div style={{ margin: "14px 0 22px" }}>
+              <DarkServiceMap
+                center={[CITY_COORDS[l.slug]?.[0] ?? 43.68, CITY_COORDS[l.slug]?.[1] ?? -79.55]}
+                zoom={CITY_COORDS[l.slug]?.[2] ?? 11}
+                focus={l.name}
+                height={300}
+              />
             </div>
-          ))}
-        </div>
+            <p style={{ color: "var(--muted)" }}>
+              We work these streets weekly. Here's what we actually see in each part of {l.name}:
+            </p>
+            {hoodDetails.map((h) => (
+              <section key={h.name} style={{ marginTop: 18 }}>
+                <h3 style={{ marginBottom: 6 }}>{h.name}</h3>
+                <p style={{ color: "var(--muted)", marginBottom: 0 }}>{h.text}</p>
+              </section>
+            ))}
+          </>
+        )}
 
         <h2>Recent {l.name} projects</h2>
         <div className="gallery">
           {d.projects.map((proj, i) => (
             <figure className="g-item" key={i}>
-              <img src={projectImage(proj.caption)} alt={`${proj.caption} — SANGHA BRO'S CONCRETE INC.`} width="800" height="600" loading="lazy" />
+              <img src={projectImage(proj.caption)} alt={`${proj.caption} — SANGHA BRO'S CONCRETE INC.`} width="480" height="320" loading="lazy" />
               <figcaption>{proj.caption}</figcaption>
             </figure>
           ))}
@@ -173,8 +232,7 @@ export default async function LocationPage({ params }) {
         <div className="codebox" style={{ marginTop: 30 }}>
           <h3>{l.name}'s fastest quote</h3>
           <p>
-            <a href={wa}
-               target="_blank" rel="noopener" data-event="whatsapp_click">
+            <a href={wa} target="_blank" rel="noopener" data-event="whatsapp_click">
               WhatsApp us 3 photos of your {l.name} project
             </a>{" "}
             and we'll reply with a ballpark, usually the same day. Or call{" "}
