@@ -6,6 +6,7 @@ import {
 } from "@/lib/content.js";
 import { SERVICE_LOCATION_ANGLES, CITY_SERVICE_FAQS } from "@/lib/seed/serviceLocations.js";
 import { SERVICE_EXTRAS } from "@/lib/seed/serviceExtras.js";
+import { LOCATION_DEEP_DIVE, LOCATION_PROBLEMS } from "@/lib/seed/locationExtras.js";
 import { serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/schema.js";
 import JsonLd from "@/components/JsonLd.jsx";
 import Faq from "@/components/Faq.jsx";
@@ -143,6 +144,22 @@ export default async function ServiceLocationPage({ params }) {
             <strong>We deliver {s.name.toLowerCase()} work across {l.name}:</strong>{" "}
             {l.data.neighbourhoods.join(", ")}.
           </p>
+        )}
+
+        {LOCATION_DEEP_DIVE[l.slug] && (
+          <section>
+            <h2>{LOCATION_DEEP_DIVE[l.slug].h2}</h2>
+            <div dangerouslySetInnerHTML={{ __html: LOCATION_DEEP_DIVE[l.slug].html }} />
+          </section>
+        )}
+
+        {LOCATION_PROBLEMS[l.slug] && (
+          <section>
+            <h2>Common {s.name.toLowerCase()} problems we fix in {l.name}</h2>
+            <ul>
+              {LOCATION_PROBLEMS[l.slug].map((p, i) => <li key={i}>{p}</li>)}
+            </ul>
+          </section>
         )}
 
         {SERVICE_EXTRAS[s.slug]?.map((sec, i) => (

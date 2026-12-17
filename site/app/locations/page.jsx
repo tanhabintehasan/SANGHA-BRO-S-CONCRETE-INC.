@@ -4,6 +4,7 @@ import { breadcrumbSchema } from "@/lib/schema.js";
 import JsonLd from "@/components/JsonLd.jsx";
 import Breadcrumbs from "@/components/Breadcrumbs.jsx";
 import DarkServiceMap from "@/components/DarkServiceMap.jsx";
+import ServiceIcon from "@/components/ServiceIcon.jsx";
 
 export const revalidate = 60;
 
@@ -12,6 +13,28 @@ export const metadata = {
   description:
     "SANGHA BRO'S CONCRETE serves Brampton, Mississauga, Caledon, Georgetown, Milton, Vaughan, Etobicoke and Toronto — side entrances, egress windows, slabs & permits.",
   alternates: { canonical: "/locations" },
+};
+
+const CITY_IMAGES = {
+  mississauga: "/images/service-egress-windows-card.webp",
+  caledon: "/images/contact-office-brampton-card.webp",
+  georgetown: "/images/service-basement-side-entrance-card.webp",
+  milton: "/images/legal-basement-package-card.webp",
+  vaughan: "/images/service-concrete-slabs-card.webp",
+  etobicoke: "/images/service-side-door-installation-card.webp",
+  toronto: "/images/service-city-permits-card.webp",
+  gta: "/images/projects-concrete-work-card.webp",
+};
+
+const CITY_TAGLINES = {
+  mississauga: "1970s Streetsville stock to Erin Mills two-storeys — clean cuts, wide yards.",
+  caledon: "Wide rural lots, septic checks and conservation screening done upfront.",
+  georgetown: "Block and stone foundations in the core — engineer-reviewed before any cut.",
+  milton: "2000s subdivisions with deep poured basements — our most predictable jobs.",
+  vaughan: "Big Woodbridge and Maple detached homes — ideal side-entrance candidates.",
+  etobicoke: "Post-war bungalows — the best-value cut-down doors and short stairwells in the GTA.",
+  toronto: "Tight lots, old foundations, long permit queue — we plan all three honestly.",
+  gta: "Eight municipal systems, one permit desk, one crew for all of it.",
 };
 
 export default async function LocationsIndex() {
@@ -25,11 +48,19 @@ export default async function LocationsIndex() {
         <Breadcrumbs items={[{ name: "Service Areas" }]} />
         <h1>Where We Serve — Brampton & the GTA</h1>
         <p className="lead" style={{ maxWidth: 760 }}>
-          Our crews leave from 8 Huttonville Drive in Brampton every morning.
-          Every city below gets the same crew, the same written-quote process,
-          and its own municipal permit system handled natively — no travel
-          premium, no outsourced paperwork.
+          Our crews leave from 8 Huttonville Drive in Brampton every morning and
+          build across nine cities. Every city gets the same crew, the same
+          written-quote process, and its own municipal permit system handled
+          natively — no travel premium, no outsourced paperwork, no "we don't
+          go there."
         </p>
+
+        <div className="statband">
+          <div className="sb"><b>9</b><span>cities served weekly</span></div>
+          <div className="sb"><b>5</b><span>concrete services</span></div>
+          <div className="sb"><b>40+</b><span>city × service pages</span></div>
+          <div className="sb"><b>1</b><span>crew & permit desk</span></div>
+        </div>
 
         <div style={{ margin: "26px 0" }}>
           <DarkServiceMap center={[43.68, -79.6]} zoom={9} height={360} />
@@ -54,11 +85,28 @@ export default async function LocationsIndex() {
           </div>
         </div>
 
-        <div className="grid cols-3">
+        <h2>Choose your city</h2>
+        <p style={{ maxWidth: 760, color: "var(--muted)" }}>
+          Every city below has its own page with its permit rules, housing stock,
+          the neighbourhoods we work, common problems we fix there, and one card
+          per service. Pick yours — the details change at every municipal border,
+          and we build for the city you're actually in.
+        </p>
+        <div className="grid cols-2">
           {locations.map((l) => (
             <div className="card" key={l.slug}>
+              <div className="card-img">
+                <img
+                  src={CITY_IMAGES[l.slug] || "/images/projects-concrete-work-card.webp"}
+                  alt={`Concrete work in ${l.name} — SANGHA BRO'S CONCRETE INC.`}
+                  width="480" height="320" loading="lazy"
+                />
+              </div>
               <h3><Link href={`/locations/${l.slug}`}>{l.name}</Link></h3>
-              <p style={{ margin: 0, fontSize: "0.9rem", color: "var(--muted)" }}>
+              <p style={{ margin: 0, fontSize: "0.92rem", color: "var(--muted)" }}>
+                {CITY_TAGLINES[l.slug]}
+              </p>
+              <p style={{ margin: "6px 0 0", fontSize: "0.85rem" }}>
                 {services.map((s, i) => (
                   <span key={s.slug}>
                     {i > 0 && " · "}
